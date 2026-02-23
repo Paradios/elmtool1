@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متتبع المشاريع والاتفاقيات | Project Tracker</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="ph ph-briefcase"></i> متتبع المشاريع</h2>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <h3>وجهات النظر (Views)</h3>
+                    <button class="nav-item active" data-view="all-tasks">
+                        <i class="ph ph-squares-four"></i> كل المهام
+                    </button>
+                    <button class="nav-item" data-view="portfolio">
+                        <i class="ph ph-buildings"></i> المشاريع (الجهات)
+                    </button>
+                    <button class="nav-item" data-view="agreements">
+                        <i class="ph ph-handshake"></i> الاتفاقيات الشركاء
+                    </button>
+                    <button class="nav-item" data-view="due-week">
+                        <i class="ph ph-calendar-warning"></i> مستحق هذا الأسبوع
+                    </button>
+                    <button class="nav-item" data-view="follow-up">
+                        <i class="ph ph-bell-ringing"></i> قائمة المتابعة
+                    </button>
+                    <button class="nav-item" data-view="matrix">
+                        <i class="ph ph-grid-four"></i> مصفوفة الشركاء
+                    </button>
+                </div>
+
+                <div class="nav-section">
+                    <div class="section-header">
+                        <h3>الجهات / الوزارات</h3>
+                        <button class="icon-btn xs" onclick="app.openEntityModal()"><i class="ph ph-plus"></i></button>
+                    </div>
+                    <ul class="nav-list" id="entities-list">
+                        <!-- Populated via JS -->
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <div class="section-header">
+                        <h3>الشركاء / الشركات</h3>
+                        <button class="icon-btn xs" onclick="app.openPartnerModal()"><i class="ph ph-plus"></i></button>
+                    </div>
+                    <ul class="nav-list" id="partners-list">
+                        <!-- Populated via JS -->
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn secondary full-width" onclick="app.exportData()">
+                    <i class="ph ph-export"></i> تصدير البيانات (JSON)
+                </button>
+                <button class="btn secondary full-width mt-2" onclick="document.getElementById('import-file').click()">
+                    <i class="ph ph-import"></i> استيراد البيانات
+                </button>
+                <input type="file" id="import-file" hidden accept=".json" onchange="app.importData(event)">
+                <button class="btn secondary full-width mt-2" onclick="app.toggleTheme()">
+                    <i class="ph ph-moon"></i> المظهر
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="search-bar">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" id="global-search" placeholder="بحث عن مهمة، مشروع، وزارة، أو جهة...">
+                </div>
+
+                <div class="top-actions">
+                    <div class="view-toggle">
+                        <button class="icon-btn active" data-layout="kanban" title="كانبان"><i
+                                class="ph ph-kanban"></i></button>
+                        <button class="icon-btn" data-layout="list" title="قائمة"><i
+                                class="ph ph-list-dashes"></i></button>
+                    </div>
+                    <button class="btn primary" onclick="app.openTaskModal()">
+                        <i class="ph ph-plus"></i> إضافة مهمة
+                    </button>
+                    <div class="dropdown">
+                        <button class="btn primary outline"><i class="ph ph-caret-down"></i> نماذج</button>
+                        <div class="dropdown-content">
+                            <a href="#" onclick="app.createFromTemplate('nda')">NDA (نموذج عدم إفشاء)</a>
+                            <a href="#" onclick="app.createFromTemplate('mou')">MOU (مذكرة تفاهم)</a>
+                            <a href="#" onclick="app.createFromTemplate('offer')">تقييم عرض مقدم</a>
+                            <a href="#" onclick="app.createFromTemplate('visit')">زيارة ميدانية</a>
+                            <a href="#" onclick="app.createFromTemplate('meeting')">محضر اجتماع</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="filters-bar">
+                <!-- Dynamic filters chips will go here -->
+                <div id="active-filters"></div>
+            </div>
+
+            <!-- View Container -->
+            <div class="view-container" id="view-container">
+                <!-- Kanban Board (Default) -->
+                <div class="kanban-board" id="kanban-board">
+                    <!-- Columns populated via JS -->
+                </div>
+
+                <!-- List View (Hidden by default) -->
+                <div class="list-view hidden" id="list-view">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>العنوان</th>
+                                <th>الحالة</th>
+                                <th>الجهة/الوزارة</th>
+                                <th>الشريك</th>
+                                <th>القطاعات</th>
+                                <th>تاريخ الاستحقاق</th>
+                                <th>تاريخ المتابعة</th>
+                                <th>المالك</th>
+                            </tr>
+                        </thead>
+                        <tbody id="list-tbody">
+                            <!-- Rows populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Matrix View -->
+                <div class="matrix-view hidden" id="matrix-view">
+                    <div class="matrix-toolbar">
+                        <div class="matrix-mode-toggle">
+                            <button class="btn secondary active" data-matrix-mode="capability">
+                                <i class="ph ph-grid-nine"></i> القدرات (قطاع × شريك)
+                            </button>
+                            <button class="btn secondary" data-matrix-mode="assignment">
+                                <i class="ph ph-arrows-left-right"></i> الإسناد (مشروع × شريك)
+                            </button>
+                        </div>
+                        <div class="matrix-summary" id="matrix-summary"></div>
+                    </div>
+                    <div class="matrix-content" id="matrix-content">
+                        <!-- Matrix content generated via JS -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Task Detail Drawer Modal -->
+    <div class="modal-overlay" id="task-modal">
+        <div class="drawer">
+            <div class="drawer-header">
+                <h2 id="modal-title">إضافة / تفاصيل المهمة</h2>
+                <button class="icon-btn close-modal"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="drawer-content">
+                <form id="task-form">
+                    <input type="hidden" id="task-id">
+
+                    <div class="form-group">
+                        <label>العنوان</label>
+                        <input type="text" id="task-title" required autocomplete="off">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>الفئة</label>
+                            <select id="task-category">
+                                <option value="Task">مهمة (Task)</option>
+                                <option value="Project">مشروع (Project)</option>
+                                <option value="Agreement">اتفاقية (Agreement)</option>
+                                <option value="Meeting">اجتماع (Meeting)</option>
+                                <option value="Visit">زيارة (Visit)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>الحالة</label>
+                            <select id="task-status">
+                                <option value="Now">الآن (Now)</option>
+                                <option value="Waiting">بانتظار طرف آخر (Waiting)</option>
+                                <option value="Review">قيد المراجعة (Review)</option>
+                                <option value="Done">مكتمل (Done)</option>
+                                <option value="On Hold">معلق (On Hold)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>الجهة / الوزارة</label>
+                            <select id="task-entity">
+                                <option value="">--- لا يوجد ---</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>الشريك / الشركة</label>
+                            <select id="task-partner">
+                                <option value="">--- لا يوجد ---</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>تاريخ الاستحقاق (Due Date)</label>
+                            <input type="date" id="task-due-date">
+                        </div>
+                        <div class="form-group">
+                            <label>تاريخ المتابعة القادم</label>
+                            <input type="date" id="task-follow-up">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>المالك (الشخص المسؤول)</label>
+                        <input type="text" id="task-owner">
+                    </div>
+
+                    <div class="form-group">
+                        <label>ملاحظات (Notes)</label>
+                        <textarea id="task-notes" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>الكلمات الدلالية / وسوم (Tags) - مفصولة بفاصلة</label>
+                        <input type="text" id="task-tags" placeholder="مثال: تقنية, بنية تحتية, عاجل">
+                    </div>
+
+                    <div class="form-group">
+                        <label>خطوات قادمة (Checklist)</label>
+                        <div class="checklist-container">
+                            <div id="task-checklist"></div>
+                            <div class="checklist-add">
+                                <input type="text" id="new-checklist-item" placeholder="إضافة خطوة...">
+                                <button type="button" class="btn secondary" onclick="app.addChecklistItem()"><i
+                                        class="ph ph-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>روابط مرتبطة (Drive / File / Email)</label>
+                        <input type="text" id="task-links" placeholder="https://...">
+                    </div>
+                </form>
+            </div>
+            <div class="drawer-footer">
+                <button class="btn danger" type="button" id="btn-delete-task" onclick="app.deleteCurrentTask()"
+                    style="display:none;">حذف</button>
+                <div class="spacer"></div>
+                <button class="btn secondary close-modal" type="button">إلغاء</button>
+                <button class="btn primary" type="button" onclick="app.saveTask()">حفظ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Entity / Partner Modal (Simple) -->
+    <div class="modal-overlay" id="simple-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="simple-modal-title">إضافة</h3>
+                <button class="icon-btn close-simple-modal"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="simple-modal-type">
+                <div class="form-group">
+                    <label>الاسم</label>
+                    <input type="text" id="simple-modal-name" required>
+                </div>
+                <div class="form-group">
+                    <label>الكلمات الدلالية والتخصص (مفصولة بفاصلة)</label>
+                    <input type="text" id="simple-modal-tags" placeholder="مثال: ERP, استشارات...">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn secondary close-simple-modal">إلغاء</button>
+                <button class="btn primary" onclick="app.saveSimpleModal()">حفظ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Script -->
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,92 @@
+{
+  "entities": [],
+  "partners": [
+    {
+      "id": "part_f0bffe3c",
+      "name": "رمز RMZ",
+      "tags": [
+        "tech development",
+        "recruiting"
+      ]
+    },
+    {
+      "id": "part_eb62d64c",
+      "name": "امجد. قاسم التحارة المحدودة technvision",
+      "tags": [
+        "infra",
+        "networks",
+        "electricity",
+        "planning"
+      ]
+    },
+    {
+      "id": "part_bf028655",
+      "name": "العراب",
+      "tags": [
+        "strategic development"
+      ]
+    },
+    {
+      "id": "part_faa5010b",
+      "name": "Ap tech",
+      "tags": [
+        "برمجة تطبيقات",
+        "app development"
+      ]
+    },
+    {
+      "id": "part_55e4c589",
+      "name": "هوز hawaz",
+      "tags": [
+        "استراتيجيات",
+        "تحول رقمي",
+        "strategy",
+        "digital transformation"
+      ]
+    },
+    {
+      "id": "part_2c037a77",
+      "name": "ابتكار",
+      "tags": [
+        "ارشفة",
+        "archiving",
+        "ocr"
+      ]
+    },
+    {
+      "id": "part_374d1441",
+      "name": "المناعي",
+      "tags": [
+        "vendor",
+        "tech",
+        "infra"
+      ]
+    },
+    {
+      "id": "part_c8e1e542",
+      "name": "Pwc",
+      "tags": [
+        "consulting"
+      ]
+    },
+    {
+      "id": "part_75cec4ed",
+      "name": "EY",
+      "tags": [
+        "consulting"
+      ]
+    },
+    {
+      "id": "part_57b5b2ba",
+      "name": "Codepro thabet",
+      "tags": [
+        "ERP",
+        "web and app dev",
+        "recruiting",
+        "development",
+        "LMS"
+      ]
+    }
+  ],
+  "tasks": []
+}

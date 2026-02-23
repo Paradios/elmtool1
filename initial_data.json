@@ -1,0 +1,884 @@
+{
+  "entities": [
+    {
+      "id": "ent_e671755d",
+      "name": "وزارة المالية"
+    },
+    {
+      "id": "ent_34fe1f2f",
+      "name": "وزارة الاقتصاد والصناعة"
+    },
+    {
+      "id": "ent_9c1a059b",
+      "name": "وزارة العدل"
+    },
+    {
+      "id": "ent_a3600692",
+      "name": "وزارة الداخلية"
+    },
+    {
+      "id": "ent_4a6b6115",
+      "name": "وزارة النقل"
+    },
+    {
+      "id": "ent_ad962f4b",
+      "name": "وزارة السياحة"
+    },
+    {
+      "id": "ent_ec2b6456",
+      "name": "وزارة الاتصالات"
+    },
+    {
+      "id": "ent_5550c180",
+      "name": "المصرف المركزي"
+    },
+    {
+      "id": "ent_8f567c89",
+      "name": "أمن المطارات"
+    },
+    {
+      "id": "ent_305a3447",
+      "name": "هيئة الاستثمار"
+    },
+    {
+      "id": "ent_0e8a97cb",
+      "name": "وزارة الإدارة المحلية والبيئة (البلديات )"
+    },
+    {
+      "id": "ent_37b85b83",
+      "name": "هيئة الطيران"
+    },
+    {
+      "id": "ent_b97b5f05",
+      "name": "وزارة الشؤون الاجتماعية و العمل"
+    },
+    {
+      "id": "ent_c78ecf13",
+      "name": "الصندوق السيادي"
+    }
+  ],
+  "partners": [],
+  "tasks": [
+    {
+      "id": "tsk_91ae867a",
+      "title": "مشروع استشاري لتشغيل التحول الرقمي في الوزارة والاشراف على تنفيذها",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_e671755d",
+      "partnerId": "",
+      "owner": "",
+      "notes": "- ماتم العمل عليه:\n1- تم الانتهاء من تقديم العرض الفني والمالي",
+      "checklist": [],
+      "createdAt": "2026-02-23T16:59:34.435992",
+      "updatedAt": "2026-02-23T16:59:34.435996"
+    },
+    {
+      "id": "tsk_1d3bc724",
+      "title": "اتفاقية إطارية للتحول الرقمي كاملا",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_e671755d",
+      "partnerId": "",
+      "owner": "Mohammed N. Alshaibaniمحمد نايف الشيباني",
+      "notes": "- ماتم العمل عليه:\n1- تم توقيع اتفاقية شاملة مع وزارة المالية وتغطية صحفية لها ,",
+      "checklist": [
+        {
+          "text": "وزارة المالية طلبوا العمل على  red cards  وبإنتظار موافقة أبو عزام عليها",
+          "done": false
+        },
+        {
+          "text": "مراجعة الاتفاقيه داخليا في علم",
+          "done": false
+        }
+      ],
+      "createdAt": "2026-02-23T16:59:34.436043",
+      "updatedAt": "2026-02-23T16:59:34.436044"
+    },
+    {
+      "id": "tsk_7d22900a",
+      "title": "رقمنه نظام التأمين- دراسة استشارية",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_e671755d",
+      "partnerId": "",
+      "owner": "",
+      "notes": "- ماتم العمل عليه:\nتم الاجتماع مع هيئة التأمين وتم اختبار جميع الأنظمة بواسطة خبير خارجي ليمكننا من دراسة الوضع الحالي",
+      "checklist": [
+        {
+          "text": "1- حسن على تواصل مع الخبير لانهاء الدراسه",
+          "done": false
+        }
+      ],
+      "createdAt": "2026-02-23T16:59:34.436083",
+      "updatedAt": "2026-02-23T16:59:34.436084"
+    },
+    {
+      "id": "tsk_3ba760e2",
+      "title": "رقمنه البنوك المحلية  proixm IT",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_e671755d",
+      "partnerId": "",
+      "owner": "",
+      "notes": "",
+      "checklist": [
+        {
+          "text": "تحديد اجتماع مع الشركة proixm IT-",
+          "done": false
+        }
+      ],
+      "createdAt": "2026-02-23T16:59:34.436106",
+      "updatedAt": "2026-02-23T16:59:34.436107"
+    },
+    {
+      "id": "tsk_79d9ec1e",
+      "title": "الصندوق التنمية الصناعي",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_e671755d",
+      "partnerId": "",
+      "owner": "",
+      "notes": "- ماتم العمل عليه:\nاضافة بنود العمل الاتفاقية الكاملة مع وزارة المالية",
+      "checklist": [
+        {
+          "text": "سيتم تحديد الاولويات الحالية واضافتها للاعمال المرادة على العرض التقديمي للوزير للموافقة",
+          "done": false
+        }
+      ],
+      "createdAt": "2026-02-23T16:59:34.436129",
+      "updatedAt": "2026-02-23T16:59:34.436129"
+    },
+    {
+      "id": "tsk_a528a5e0",
+      "title": "تأسيس وتشغيل مراكز المتعاملين (المواطن) لمديرة دمشق المالية",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_e671755d",
+      "partnerId": "",
+      "owner": "م.باسل",
+      "notes": "- ماتم العمل عليه:\n٥ زيارات ميدانية  ,اتفاق مع شركتين ,والبدء بتقييم المشروع وتفاصيل التنفيذ التقنية والبنية التحتية\n- الملاحظات:\nبانتظار نتائج العمل الارشفة(ابتكار ) و والبنية التحتية والتقنية (مناعي)  + العروض من شركة tech vision",
+      "checklist": [
+        {
+          "text": "تقديم عرض مالي وفني للمشروع لوزير المالية",
+          "done": false
+        }
+      ],
+      "createdAt": "2026-02-23T16:59:34.436156",
+      "updatedAt": "2026-02-23T16:59:34.436157"
+    },
+    {
+      "id": "tsk_afda904a",
+      "title": "تعيين عشرين موظف",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_e671755d",
+      "partnerId": "",
+      "owner": "",
+      "notes": "- ماتم العمل عليه:\nجاري البحث",
+      "checklist": [],
+      "createdAt": "2026-02-23T16:59:34.436185",
+      "updatedAt": "2026-02-23T16:59:34.436186"
+    },
+    {
+      "id": "tsk_2b94866e",
+      "title": "بناء موقع الوزارة",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_e671755d",
+      "partnerId": "",
+      "owner": "",
+      "notes": "- ماتم العمل عليه:\nتم الحصول على اربع عروض من شركات مختلفة",
+      "checklist": [],
+      "createdAt": "2026-02-23T16:59:34.436221",
+      "updatedAt": "2026-02-23T16:59:34.436223"
+    },
+    {
+      "id": "tsk_da16bec9",
+      "title": "السجل الصناعي: إصدار التراخيص الصناعية للمنشآت التي تمارس النشاط الصناعي، سواء كانت شركات، مؤسسات فردية، أو مصانع جديدة وقائمة",
+      "category": "Project",
+      "status": "On Hold",
+      "entityId": "ent_34fe1f2f",
+      "partnerId": "",
+      "owner": "",
+      "notes": "- ماتم العمل عليه:\n1- تم التواصل مع بدر العمري- ثقه وتم المناقشة حول تقديم العرض المالي بحيث يكون مشاركة فالدخل",
+      "checklist": [
+        {
+          "text": "يتم عمل عرض عن السجل الصناعي بمشاركة فالدخل",
+          "done": false
+        }
+      ],
+      "createdAt": "2026-02-23T16:59:34.436308",
+      "updatedAt": "2026-02-23T16:59:34.436309"
+    },
+    {
+      "id": "tsk_15e2c6e8",
+      "title": "إنشاء ما يشبه هيئة المواصفات والمقاييس: يرغبون في تطبيق نموذج يشبه اللي تعمل به السعودية في ربط الأنظمة بمعايير ISO، والاستفادة من طريقة هيئة المواصفات في اعتماد المعايير ومتابعة الالتزام فيها، مع التأكيد على أن المواصفات تشمل كل المنتجات المصنّعة والمستوردة لضمان جودتها وسلامتها",
+      "category": "Project",
+      "status": "On Hold",
+      "entityId": "ent_34fe1f2f",
+      "partnerId": "",
+      "owner": "",
+      "notes": "",
+      "checklist": [
+        {
+          "text": "الاعتذار عن المناقصة والانتظار لطرحة مره أخرى",
+          "done": false
+        }
+      ],
+      "createdAt": "2026-02-23T16:59:34.436332",
+      "updatedAt": "2026-02-23T16:59:34.436333"
+    },
+    {
+      "id": "tsk_b1aca214",
+      "title": "نظام الاتصالات الادارية والارشفة",
+      "category": "Project",
+      "status": "On Hold",
+      "entityId": "ent_34fe1f2f",
+      "partnerId": "",
+      "owner": "",
+      "notes": "",
+      "checklist": [
+        {
+          "text": "1- العمل على اتفاقية apptech للبدء فالعمل على المشروع",
+          "done": false
+        }
+      ],
+      "createdAt": "2026-02-23T16:59:34.436355",
+      "updatedAt": "2026-02-23T16:59:34.436355"
+    },
+    {
+      "id": "tsk_273ab979",
+      "title": "الأرشفة الرقمية",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_9c1a059b",
+      "partnerId": "",
+      "owner": "",
+      "notes": "",
+      "checklist": [
+        {
+          "text": "زيارة يوم الاثنين خالد السعيد وإبراهيم غي مبنى وزارة العدل في سوريا",
+          "done": false
+        }
+      ],
+      "createdAt": "2026-02-23T16:59:34.436449",
+      "updatedAt": "2026-02-23T16:59:34.436450"
+    },
+    {
+      "id": "tsk_7d87cc6e",
+      "title": "المساعد القضائي",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_9c1a059b",
+      "partnerId": "",
+      "owner": "",
+      "notes": "",
+      "checklist": [],
+      "createdAt": "2026-02-23T16:59:34.436471",
+      "updatedAt": "2026-02-23T16:59:34.436472"
+    },
+    {
+      "id": "tsk_73b40c86",
+      "title": "المحاكمة الرقمية",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_9c1a059b",
+      "partnerId": "",
+      "owner": "",
+      "notes": "",
+      "checklist": [],
+      "createdAt": "2026-02-23T16:59:34.436493",
+      "updatedAt": "2026-02-23T16:59:34.436494"
+    },
+    {
+      "id": "tsk_64bd36ee",
+      "title": "منصة خبير",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_9c1a059b",
+      "partnerId": "",
+      "owner": "",
+      "notes": "",
+      "checklist": [],
+      "createdAt": "2026-02-23T16:59:34.436514",
+      "updatedAt": "2026-02-23T16:59:34.436515"
+    },
+    {
+      "id": "tsk_72608631",
+      "title": "مراكز ناجز",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_9c1a059b",
+      "partnerId": "",
+      "owner": "",
+      "notes": "",
+      "checklist": [],
+      "createdAt": "2026-02-23T16:59:34.436536",
+      "updatedAt": "2026-02-23T16:59:34.436537"
+    },
+    {
+      "id": "tsk_513fdec7",
+      "title": "نظام موحد للقضاء",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_9c1a059b",
+      "partnerId": "",
+      "owner": "",
+      "notes": "",
+      "checklist": [],
+      "createdAt": "2026-02-23T16:59:34.436557",
+      "updatedAt": "2026-02-23T16:59:34.436558"
+    },
+    {
+      "id": "tsk_14f79354",
+      "title": "مشاريع تحول رقمي اخر",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_9c1a059b",
+      "partnerId": "",
+      "owner": "",
+      "notes": "",
+      "checklist": [],
+      "createdAt": "2026-02-23T16:59:34.436579",
+      "updatedAt": "2026-02-23T16:59:34.436580"
+    },
+    {
+      "id": "tsk_5d48ec6d",
+      "title": "نفاذ (المعرف الرقمي ) SSo",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_a3600692",
+      "partnerId": "",
+      "owner": "حمد ال قنيان | halgynan@elm.sa",
+      "notes": "- ماتم العمل عليه:\nبإنتظار المعلومات من الجانب السوري\n- الملاحظات:\nتم مشاركة تواصل حمد ال قنيان المسؤول عن فرصة نفاذ مع أسامة الأحمر",
+      "checklist": [],
+      "createdAt": "2026-02-23T16:59:34.436661",
+      "updatedAt": "2026-02-23T16:59:34.436662"
+    },
+    {
+      "id": "tsk_ea290f93",
+      "title": "مشروع مراكز طباعة للهوية الوطنية والجواز السوري",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_a3600692",
+      "partnerId": "",
+      "owner": "",
+      "notes": "",
+      "checklist": [],
+      "createdAt": "2026-02-23T16:59:34.436683",
+      "updatedAt": "2026-02-23T16:59:34.436684"
+    },
+    {
+      "id": "tsk_c7434a5e",
+      "title": "مشروع لنظام الـHR",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_a3600692",
+      "partnerId": "",
+      "owner": "",
+      "notes": "",
+      "checklist": [],
+      "createdAt": "2026-02-23T16:59:34.436705",
+      "updatedAt": "2026-02-23T16:59:34.436705"
+    },
+    {
+      "id": "tsk_64eb7225",
+      "title": "امن المطارات computer vision AI",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_a3600692",
+      "partnerId": "",
+      "owner": "",
+      "notes": "",
+      "checklist": [],
+      "createdAt": "2026-02-23T16:59:34.436726",
+      "updatedAt": "2026-02-23T16:59:34.436726"
+    },
+    {
+      "id": "tsk_34723732",
+      "title": "البنية التحتية للهوية الرقمية",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_a3600692",
+      "partnerId": "",
+      "owner": "",
+      "notes": "",
+      "checklist": [],
+      "createdAt": "2026-02-23T16:59:34.436754",
+      "updatedAt": "2026-02-23T16:59:34.436755"
+    },
+    {
+      "id": "tsk_a7debc72",
+      "title": "لوجستي ومايشابه",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_4a6b6115",
+      "partnerId": "",
+      "owner": "",
+      "notes": "- ماتم العمل عليه:\nتم تشكيل لجنه في وزارة النقل بخصوص عرض علم الفني والمالي وفي إطار المراجعه من قبل الوزارة\n- الملاحظات:\nفي انتظار المناقصة \nاجتماع داخلي بخصوص قائمة الخدمات المطلوبة",
+      "checklist": [],
+      "createdAt": "2026-02-23T16:59:34.436834",
+      "updatedAt": "2026-02-23T16:59:34.436835"
+    },
+    {
+      "id": "tsk_94dbb38a",
+      "title": "تأسيس وتشغيل مراكز المتعاملين (المواطن) لمديرة دمشق للنقل",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_4a6b6115",
+      "partnerId": "",
+      "owner": "",
+      "notes": "- ماتم العمل عليه:\nتم الاجتماع معاهم",
+      "checklist": [
+        {
+          "text": "١. بناء نموزج الشراكة للمشاريع كافة  و٢. بناء العرض الفني والمالي اللازم تشغيل مراكز المتعاملين (المواطن) لمديرة دمشق للنقل",
+          "done": false
+        }
+      ],
+      "createdAt": "2026-02-23T16:59:34.436857",
+      "updatedAt": "2026-02-23T16:59:34.436857"
+    },
+    {
+      "id": "tsk_45ae0c1c",
+      "title": "منافسة لتراخيص النقل (سيستم وتشغيل ومراكز خدمة)",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_4a6b6115",
+      "partnerId": "",
+      "owner": "",
+      "notes": "",
+      "checklist": [],
+      "createdAt": "2026-02-23T16:59:34.436878",
+      "updatedAt": "2026-02-23T16:59:34.436879"
+    },
+    {
+      "id": "tsk_8e5bef00",
+      "title": "شموس – شبكة المعلومات السياحية  (نظام امني ,دمج مراكز سياحة ةوالموارات والاثار )",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_ad962f4b",
+      "partnerId": "",
+      "owner": "",
+      "notes": "",
+      "checklist": [
+        {
+          "text": "انهاء العرض الخاص بوزارة السياحة للمشاريع ١,٢,٣",
+          "done": false
+        }
+      ],
+      "createdAt": "2026-02-23T16:59:34.436951",
+      "updatedAt": "2026-02-23T16:59:34.436951"
+    },
+    {
+      "id": "tsk_3b90538d",
+      "title": "استراتيجية للتحول الرقمي",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_ad962f4b",
+      "partnerId": "",
+      "owner": "",
+      "notes": "- ماتم العمل عليه:\nتم زيارة وتوقيع الاتفاقيةالشاملة مع الوزارة",
+      "checklist": [],
+      "createdAt": "2026-02-23T16:59:34.436970",
+      "updatedAt": "2026-02-23T16:59:34.436971"
+    },
+    {
+      "id": "tsk_a0210334",
+      "title": "الارشفة",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_ad962f4b",
+      "partnerId": "",
+      "owner": "",
+      "notes": "",
+      "checklist": [],
+      "createdAt": "2026-02-23T16:59:34.436990",
+      "updatedAt": "2026-02-23T16:59:34.436991"
+    },
+    {
+      "id": "tsk_56e534bf",
+      "title": "مركز خدمة العملاء",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_ad962f4b",
+      "partnerId": "",
+      "owner": "",
+      "notes": "",
+      "checklist": [],
+      "createdAt": "2026-02-23T16:59:34.437009",
+      "updatedAt": "2026-02-23T16:59:34.437009"
+    },
+    {
+      "id": "tsk_cada68cb",
+      "title": "بوابة المواعيد",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_ec2b6456",
+      "partnerId": "",
+      "owner": "",
+      "notes": "",
+      "checklist": [
+        {
+          "text": "سيتم اطلاق البوابة في منصة (حاضر) - البدء فالعمل على بوابة المواعيد ودمجها مع حاضر بأسرع وقت",
+          "done": false
+        }
+      ],
+      "createdAt": "2026-02-23T16:59:34.437077",
+      "updatedAt": "2026-02-23T16:59:34.437078"
+    },
+    {
+      "id": "tsk_75b3d28a",
+      "title": "نظام الارشفة الوطني",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_ec2b6456",
+      "partnerId": "",
+      "owner": "",
+      "notes": "- ماتم العمل عليه:\nيجب العمل عليه لكل الوزارات",
+      "checklist": [
+        {
+          "text": "عرض فني ومالي لارشفة جميع الوثائق الحكومية في الوزارات",
+          "done": false
+        }
+      ],
+      "createdAt": "2026-02-23T16:59:34.437098",
+      "updatedAt": "2026-02-23T16:59:34.437098"
+    },
+    {
+      "id": "tsk_f01190de",
+      "title": "حاضر",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_ec2b6456",
+      "partnerId": "",
+      "owner": "",
+      "notes": "- ماتم العمل عليه:\nتم الاجتماع",
+      "checklist": [
+        {
+          "text": "تحديد استراتيجية الاستفادة من حاضر في العمل لكل الوزارات (الخدمات الموجودة والمتصلة )",
+          "done": false
+        }
+      ],
+      "createdAt": "2026-02-23T16:59:34.437118",
+      "updatedAt": "2026-02-23T16:59:34.437118"
+    },
+    {
+      "id": "tsk_60b26f98",
+      "title": "العمل على اتفاقية عدم افشاء",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_5550c180",
+      "partnerId": "",
+      "owner": "",
+      "notes": "",
+      "checklist": [],
+      "createdAt": "2026-02-23T16:59:34.437187",
+      "updatedAt": "2026-02-23T16:59:34.437187"
+    },
+    {
+      "id": "tsk_858c3ef6",
+      "title": "مركز ائتماني",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_5550c180",
+      "partnerId": "",
+      "owner": "خالد سعيد",
+      "notes": "",
+      "checklist": [
+        {
+          "text": "العمل وانهاء الاتفاقية , انهاء وارسال  دراسة الجدوى وعدم الافشاء وطلب الترخيص من القسم القانوني وارسالها بشكل رسمي من علم",
+          "done": false
+        }
+      ],
+      "createdAt": "2026-02-23T16:59:34.437207",
+      "updatedAt": "2026-02-23T16:59:34.437208"
+    },
+    {
+      "id": "tsk_1b484740",
+      "title": "كميرات الأمنية للمراقبة  أمن المطارات",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_8f567c89",
+      "partnerId": "",
+      "owner": "مريم الطريفي",
+      "notes": "",
+      "checklist": [],
+      "createdAt": "2026-02-23T16:59:34.437276",
+      "updatedAt": "2026-02-23T16:59:34.437277"
+    },
+    {
+      "id": "tsk_1ae89a91",
+      "title": "مكتب إدارة المشاريع وتشكيل فريق للعمل على الاتفاقيات",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_305a3447",
+      "partnerId": "",
+      "owner": "",
+      "notes": "",
+      "checklist": [
+        {
+          "text": "يتم اعداد العرض الفني والمالي",
+          "done": false
+        }
+      ],
+      "createdAt": "2026-02-23T16:59:34.437355",
+      "updatedAt": "2026-02-23T16:59:34.437356"
+    },
+    {
+      "id": "tsk_8f38523c",
+      "title": "مشروع بمثابة بلدي - التراخيص والنفنيش والاجادة",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_0e8a97cb",
+      "partnerId": "",
+      "owner": "1-عبدالوهاب",
+      "notes": "",
+      "checklist": [],
+      "createdAt": "2026-02-23T16:59:34.437435",
+      "updatedAt": "2026-02-23T16:59:34.437436"
+    },
+    {
+      "id": "tsk_094ca9a8",
+      "title": "مشروع بمثابة أجواء",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_37b85b83",
+      "partnerId": "",
+      "owner": "Bushra Y. Alomary بشرى يوسف العمري",
+      "notes": "",
+      "checklist": [
+        {
+          "text": "تحديد موعد لبحث الخطوات القادمة",
+          "done": false
+        }
+      ],
+      "createdAt": "2026-02-23T16:59:34.437514",
+      "updatedAt": "2026-02-23T16:59:34.437514"
+    },
+    {
+      "id": "tsk_cebe5b44",
+      "title": "مشروع بمثابة.وشج",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_37b85b83",
+      "partnerId": "",
+      "owner": "",
+      "notes": "",
+      "checklist": [],
+      "createdAt": "2026-02-23T16:59:34.437536",
+      "updatedAt": "2026-02-23T16:59:34.437536"
+    },
+    {
+      "id": "tsk_6b6c2630",
+      "title": "شراكة تحول رقمي متكاملة",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_37b85b83",
+      "partnerId": "",
+      "owner": "",
+      "notes": "",
+      "checklist": [
+        {
+          "text": "موعد يوم الاحد٢٢ فيبراير لاجابة على اسئلة الحاجات من علم وبحث امكانيات الشراكة في كافة مديريات الهيئة",
+          "done": false
+        },
+        {
+          "text": "تجهيز عرض كامل للهيئة بمنتجات علم التي يمكنها دعم الهيئة قبل ٢٥.٠٢",
+          "done": false
+        }
+      ],
+      "createdAt": "2026-02-23T16:59:34.437564",
+      "updatedAt": "2026-02-23T16:59:34.437564"
+    },
+    {
+      "id": "tsk_c202746a",
+      "title": "زيارة وزيرة العمل ونائبتها لعلم بتاريخ 27 او 28 يناير",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_b97b5f05",
+      "partnerId": "",
+      "owner": "دكتورة رغدة",
+      "notes": "- ماتم العمل عليه:\nزيارة علم وعرض انجازاتها على الوزيرة والاتفاق على العمل المشترك",
+      "checklist": [],
+      "createdAt": "2026-02-23T16:59:34.437645",
+      "updatedAt": "2026-02-23T16:59:34.437645"
+    },
+    {
+      "id": "tsk_e8c74008",
+      "title": "استراتيجية التحول الرقمي",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_b97b5f05",
+      "partnerId": "",
+      "owner": "مجد نعسان",
+      "notes": "",
+      "checklist": [],
+      "createdAt": "2026-02-23T16:59:34.437668",
+      "updatedAt": "2026-02-23T16:59:34.437669"
+    },
+    {
+      "id": "tsk_965ccb50",
+      "title": "منصة لتسجيل واستحقاق  الاعاقة",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_b97b5f05",
+      "partnerId": "",
+      "owner": "دكتورة رغدة",
+      "notes": "",
+      "checklist": [],
+      "createdAt": "2026-02-23T16:59:34.437690",
+      "updatedAt": "2026-02-23T16:59:34.437691"
+    },
+    {
+      "id": "tsk_1c5a3b85",
+      "title": "منصة تدريب تقني مهني قيادي",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_b97b5f05",
+      "partnerId": "",
+      "owner": "دكتورة رغدة",
+      "notes": "",
+      "checklist": [
+        {
+          "text": "تزويد الحقائب التدريبية  القطاع  الاداري التقني والسياحي (طاقات)",
+          "done": false
+        }
+      ],
+      "createdAt": "2026-02-23T16:59:34.437713",
+      "updatedAt": "2026-02-23T16:59:34.437713"
+    },
+    {
+      "id": "tsk_4fd13849",
+      "title": "منصة سوق العمل  جدارات",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_b97b5f05",
+      "partnerId": "",
+      "owner": "",
+      "notes": "",
+      "checklist": [
+        {
+          "text": "يجب الجلوس مع مدير المعهد التطبيقي للدراسات الاجتماعية وبحث كيفية تفعيل المعهد &الاستفادة منه حسب اولويات الوزيرة السريعة",
+          "done": false
+        }
+      ],
+      "createdAt": "2026-02-23T16:59:34.437734",
+      "updatedAt": "2026-02-23T16:59:34.437735"
+    },
+    {
+      "id": "tsk_76d63f09",
+      "title": "منصة لتنظيم عمل الجمعيات (نوى)",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_b97b5f05",
+      "partnerId": "",
+      "owner": "",
+      "notes": "",
+      "checklist": [
+        {
+          "text": "اتخاذ القرار بخصوص المنصة الحالية وكيفية استبدالها",
+          "done": false
+        }
+      ],
+      "createdAt": "2026-02-23T16:59:34.437763",
+      "updatedAt": "2026-02-23T16:59:34.437764"
+    },
+    {
+      "id": "tsk_d958bd9b",
+      "title": "وزارة التنمية الادارية",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_b97b5f05",
+      "partnerId": "",
+      "owner": "",
+      "notes": "",
+      "checklist": [],
+      "createdAt": "2026-02-23T16:59:34.437811",
+      "updatedAt": "2026-02-23T16:59:34.437812"
+    },
+    {
+      "id": "tsk_04a84431",
+      "title": "المشاريع المستقبلية",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_b97b5f05",
+      "partnerId": "",
+      "owner": "",
+      "notes": "",
+      "checklist": [
+        {
+          "text": "الخطوات القادمة",
+          "done": false
+        }
+      ],
+      "createdAt": "2026-02-23T16:59:34.437838",
+      "updatedAt": "2026-02-23T16:59:34.437839"
+    },
+    {
+      "id": "tsk_e890ae78",
+      "title": "نظام hr",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_b97b5f05",
+      "partnerId": "",
+      "owner": "",
+      "notes": "",
+      "checklist": [],
+      "createdAt": "2026-02-23T16:59:34.437875",
+      "updatedAt": "2026-02-23T16:59:34.437876"
+    },
+    {
+      "id": "tsk_87d9c772",
+      "title": "البحث في استؤاينيجات التحول الرقمي وكيف يمكن علم ان تساعدهم",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_b97b5f05",
+      "partnerId": "",
+      "owner": "",
+      "notes": "",
+      "checklist": [
+        {
+          "text": "موعد لبحث الفرص والخدمات المطلوبة",
+          "done": false
+        }
+      ],
+      "createdAt": "2026-02-23T16:59:34.437897",
+      "updatedAt": "2026-02-23T16:59:34.437897"
+    },
+    {
+      "id": "tsk_2d3a64eb",
+      "title": "منصة تعليمية",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_b97b5f05",
+      "partnerId": "",
+      "owner": "",
+      "notes": "",
+      "checklist": [],
+      "createdAt": "2026-02-23T16:59:34.437918",
+      "updatedAt": "2026-02-23T16:59:34.437918"
+    },
+    {
+      "id": "tsk_9473ba8a",
+      "title": "تم عرض لإدارة الصندوق السيادي علم وعزم",
+      "category": "Project",
+      "status": "Now",
+      "entityId": "ent_c78ecf13",
+      "partnerId": "",
+      "owner": "",
+      "notes": "",
+      "checklist": [
+        {
+          "text": "ورشة عمل قانونية اقتصادية لبحث الفرصة",
+          "done": false
+        },
+        {
+          "text": "ارسال دراسة الجدوى والتصور",
+          "done": false
+        }
+      ],
+      "createdAt": "2026-02-23T16:59:34.438019",
+      "updatedAt": "2026-02-23T16:59:34.438019"
+    }
+  ]
+}
