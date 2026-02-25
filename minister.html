@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة معالي الوزير | Minister Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="minister.css">
+</head>
+
+<body>
+    <!-- Auth Gate -->
+    <div class="m-auth-gate" id="m-auth-gate">
+        <div class="m-auth-bg"></div>
+        <div class="m-auth-card">
+            <div class="m-auth-emblem">
+                <div class="m-emblem-icon">
+                    <i class="ph ph-shield-chevron"></i>
+                </div>
+            </div>
+            <h1>لوحة معالي الوزير</h1>
+            <p>نظام متابعة مشاريع التحول الرقمي</p>
+            <div class="m-auth-form" id="m-auth-form-login">
+                <div class="m-form-group">
+                    <label>البريد الإلكتروني</label>
+                    <div class="m-input-wrapper">
+                        <i class="ph ph-envelope"></i>
+                        <input type="email" id="m-auth-email" placeholder="your@email.gov" dir="ltr" autocomplete="email">
+                    </div>
+                </div>
+                <button class="m-btn m-btn-primary m-btn-full" id="m-auth-submit" onclick="ministerApp.submitLogin()">
+                    <i class="ph ph-paper-plane-tilt"></i> إرسال رابط الدخول
+                </button>
+            </div>
+            <div class="m-auth-form hidden" id="m-auth-form-sent">
+                <div class="m-auth-sent-icon"><i class="ph ph-envelope-open"></i></div>
+                <p>تم إرسال رابط الدخول إلى بريدك الإلكتروني</p>
+                <button class="m-btn m-btn-secondary m-btn-full" onclick="ministerApp.showLoginForm()">
+                    <i class="ph ph-arrow-right"></i> رجوع
+                </button>
+            </div>
+            <div class="m-auth-form hidden" id="m-auth-form-loading">
+                <div class="m-auth-spinner"></div>
+                <p>جاري التحقق من الصلاحيات...</p>
+            </div>
+            <div class="m-auth-form hidden" id="m-auth-form-denied">
+                <div class="m-auth-denied-icon"><i class="ph ph-prohibit"></i></div>
+                <p>ليس لديك صلاحية الوصول إلى هذه اللوحة</p>
+                <button class="m-btn m-btn-secondary m-btn-full" onclick="ministerApp.logout()">
+                    <i class="ph ph-sign-out"></i> خروج
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="m-dashboard hidden" id="m-dashboard">
+        <!-- Top Navigation -->
+        <header class="m-topbar">
+            <div class="m-topbar-brand">
+                <div class="m-brand-icon"><i class="ph ph-shield-chevron"></i></div>
+                <div class="m-brand-text">
+                    <span class="m-brand-title">لوحة معالي الوزير</span>
+                    <span class="m-brand-sub" id="m-ministry-name">—</span>
+                </div>
+            </div>
+            <div class="m-topbar-actions">
+                <div class="m-freshness-indicator" id="m-global-freshness">
+                    <span class="m-freshness-dot"></span>
+                    <span class="m-freshness-label">—</span>
+                </div>
+                <button class="m-btn m-btn-icon" onclick="ministerApp.toggleTheme()" title="تبديل المظهر">
+                    <i class="ph ph-moon"></i>
+                </button>
+                <button class="m-btn m-btn-icon" onclick="ministerApp.printDashboard()" title="طباعة">
+                    <i class="ph ph-printer"></i>
+                </button>
+                <button class="m-btn m-btn-secondary m-btn-sm" onclick="ministerApp.logout()">
+                    <i class="ph ph-sign-out"></i> خروج
+                </button>
+            </div>
+        </header>
+
+        <!-- Section A: Header -->
+        <section class="m-hero" id="m-hero">
+            <div class="m-hero-content">
+                <div class="m-hero-info">
+                    <h1 id="m-hero-ministry">—</h1>
+                    <div class="m-hero-meta">
+                        <div class="m-meta-item">
+                            <i class="ph ph-calendar-blank"></i>
+                            <span id="m-reporting-period">—</span>
+                        </div>
+                        <div class="m-meta-item">
+                            <i class="ph ph-clock"></i>
+                            <span>آخر تحديث: <span id="m-last-update">—</span></span>
+                        </div>
+                        <div class="m-meta-item m-freshness-badge" id="m-data-quality-badge">
+                            <i class="ph ph-check-circle"></i>
+                            <span>—</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section B: KPI Strip -->
+        <section class="m-kpi-strip" id="m-kpi-strip">
+            <div class="m-kpi-card m-kpi-total">
+                <div class="m-kpi-icon"><i class="ph ph-folders"></i></div>
+                <div class="m-kpi-data">
+                    <span class="m-kpi-value" id="kpi-total">0</span>
+                    <span class="m-kpi-label">مشاريع نشطة</span>
+                </div>
+            </div>
+            <div class="m-kpi-card m-kpi-ontrack">
+                <div class="m-kpi-icon"><i class="ph ph-check-circle"></i></div>
+                <div class="m-kpi-data">
+                    <span class="m-kpi-value" id="kpi-ontrack">0</span>
+                    <span class="m-kpi-label">على المسار</span>
+                </div>
+            </div>
+            <div class="m-kpi-card m-kpi-atrisk">
+                <div class="m-kpi-icon"><i class="ph ph-warning"></i></div>
+                <div class="m-kpi-data">
+                    <span class="m-kpi-value" id="kpi-atrisk">0</span>
+                    <span class="m-kpi-label">يحتاج متابعة</span>
+                </div>
+            </div>
+            <div class="m-kpi-card m-kpi-delayed">
+                <div class="m-kpi-icon"><i class="ph ph-clock-countdown"></i></div>
+                <div class="m-kpi-data">
+                    <span class="m-kpi-value" id="kpi-delayed">0</span>
+                    <span class="m-kpi-label">متأخر</span>
+                </div>
+            </div>
+            <div class="m-kpi-card m-kpi-decisions">
+                <div class="m-kpi-icon"><i class="ph ph-seal-warning"></i></div>
+                <div class="m-kpi-data">
+                    <span class="m-kpi-value" id="kpi-decisions">0</span>
+                    <span class="m-kpi-label">قرارات مطلوبة</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filters Bar -->
+        <section class="m-filters" id="m-filters">
+            <div class="m-filters-row">
+                <button class="m-filter-chip active" data-filter="all" onclick="ministerApp.filterProjects('all')">
+                    الكل
+                </button>
+                <button class="m-filter-chip" data-filter="On Track" onclick="ministerApp.filterProjects('On Track')">
+                    <span class="m-status-dot m-dot-ontrack"></span> على المسار
+                </button>
+                <button class="m-filter-chip" data-filter="At Risk" onclick="ministerApp.filterProjects('At Risk')">
+                    <span class="m-status-dot m-dot-atrisk"></span> يحتاج متابعة
+                </button>
+                <button class="m-filter-chip" data-filter="Delayed" onclick="ministerApp.filterProjects('Delayed')">
+                    <span class="m-status-dot m-dot-delayed"></span> متأخر
+                </button>
+                <button class="m-filter-chip" data-filter="Completed" onclick="ministerApp.filterProjects('Completed')">
+                    <span class="m-status-dot m-dot-completed"></span> مكتمل
+                </button>
+                <button class="m-filter-chip m-filter-decisions" data-filter="decisions" onclick="ministerApp.filterProjects('decisions')">
+                    <i class="ph ph-seal-warning"></i> قرارات مطلوبة
+                </button>
+            </div>
+        </section>
+
+        <!-- Section C: Project Portfolio -->
+        <section class="m-section" id="m-portfolio-section">
+            <div class="m-section-header">
+                <h2><i class="ph ph-briefcase"></i> محفظة المشاريع</h2>
+                <span class="m-section-count" id="m-portfolio-count">0 مشروع</span>
+            </div>
+            <div class="m-projects-grid" id="m-projects-grid">
+                <!-- Project cards rendered via JS -->
+            </div>
+            <div class="m-empty-state hidden" id="m-projects-empty">
+                <i class="ph ph-folder-open"></i>
+                <p>لا توجد مشاريع منشورة حالياً</p>
+            </div>
+        </section>
+
+        <!-- Section D: Achievements Feed -->
+        <section class="m-section" id="m-achievements-section">
+            <div class="m-section-header">
+                <h2><i class="ph ph-trophy"></i> الإنجازات الأخيرة</h2>
+            </div>
+            <div class="m-achievements-feed" id="m-achievements-feed">
+                <!-- Achievement items rendered via JS -->
+            </div>
+            <div class="m-empty-state hidden" id="m-achievements-empty">
+                <i class="ph ph-trophy"></i>
+                <p>لا توجد إنجازات منشورة</p>
+            </div>
+        </section>
+
+        <!-- Section E: Decisions Panel -->
+        <section class="m-section m-decisions-section" id="m-decisions-section">
+            <div class="m-section-header">
+                <h2><i class="ph ph-seal-warning"></i> قرارات تحتاج اتخاذ</h2>
+            </div>
+            <div class="m-decisions-grid" id="m-decisions-grid">
+                <!-- Decision cards rendered via JS -->
+            </div>
+            <div class="m-empty-state hidden" id="m-decisions-empty">
+                <i class="ph ph-seal-check"></i>
+                <p>لا توجد قرارات معلقة حالياً</p>
+            </div>
+        </section>
+
+        <!-- Section F: Next 30/60/90 Days Timeline -->
+        <section class="m-section" id="m-timeline-section">
+            <div class="m-section-header">
+                <h2><i class="ph ph-path"></i> الخطة القادمة — ٣٠ / ٦٠ / ٩٠ يوم</h2>
+            </div>
+            <div class="m-timeline" id="m-timeline">
+                <div class="m-timeline-segment" id="m-timeline-30">
+                    <div class="m-timeline-segment-header">
+                        <span class="m-timeline-badge m-badge-30">٣٠ يوم</span>
+                    </div>
+                    <div class="m-timeline-items" id="m-timeline-30-items"></div>
+                </div>
+                <div class="m-timeline-segment" id="m-timeline-60">
+                    <div class="m-timeline-segment-header">
+                        <span class="m-timeline-badge m-badge-60">٦٠ يوم</span>
+                    </div>
+                    <div class="m-timeline-items" id="m-timeline-60-items"></div>
+                </div>
+                <div class="m-timeline-segment" id="m-timeline-90">
+                    <div class="m-timeline-segment-header">
+                        <span class="m-timeline-badge m-badge-90">٩٠ يوم</span>
+                    </div>
+                    <div class="m-timeline-items" id="m-timeline-90-items"></div>
+                </div>
+            </div>
+            <div class="m-empty-state hidden" id="m-timeline-empty">
+                <i class="ph ph-path"></i>
+                <p>لا توجد معالم قادمة</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="m-footer">
+            <span>نظام متابعة مشاريع التحول الرقمي — بيانات سرية</span>
+        </footer>
+    </div>
+
+    <!-- Project Detail Drawer -->
+    <div class="m-drawer-overlay hidden" id="m-project-drawer">
+        <div class="m-drawer">
+            <div class="m-drawer-header">
+                <h2 id="m-drawer-title">تفاصيل المشروع</h2>
+                <button class="m-btn m-btn-icon" onclick="ministerApp.closeDrawer()"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="m-drawer-body" id="m-drawer-body">
+                <!-- Detail content rendered via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="minister.js"></script>
+</body>
+
+</html>

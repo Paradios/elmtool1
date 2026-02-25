@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# Local secrets
+.env
+.env.local
+.env.*.local
+
+# Generated deployment artifact
+netlify-drop/

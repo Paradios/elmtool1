@@ -15,11 +15,62 @@
 </head>
 
 <body>
-    <div class="app-container">
+    <!-- Auth Gate -->
+    <div class="auth-gate" id="auth-gate">
+        <div class="auth-gate-bg"></div>
+        <div class="auth-card">
+            <div class="auth-card-header">
+                <div class="auth-logo">
+                    <i class="ph ph-briefcase"></i>
+                </div>
+                <h1>متتبع المشاريع</h1>
+                <p>نظام إدارة التحول الرقمي والاتفاقيات</p>
+            </div>
+
+            <div class="auth-card-body" id="auth-gate-body">
+                <div class="auth-form" id="auth-form-login">
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <div class="auth-input-wrapper">
+                            <i class="ph ph-envelope"></i>
+                            <input type="email" id="auth-email" placeholder="you@company.com" dir="ltr" autocomplete="email">
+                        </div>
+                    </div>
+                    <button class="btn primary full-width auth-submit-btn" id="auth-submit-btn" onclick="app.submitLogin()">
+                        <i class="ph ph-paper-plane-tilt"></i> إرسال رابط الدخول
+                    </button>
+                    <div class="auth-divider"><span>أو</span></div>
+                    <button class="btn secondary full-width" onclick="app.enterLocalMode()">
+                        <i class="ph ph-hard-drives"></i> الدخول بوضع محلي (بدون حساب)
+                    </button>
+                </div>
+
+                <div class="auth-form hidden" id="auth-form-sent">
+                    <div class="auth-sent-icon"><i class="ph ph-envelope-open"></i></div>
+                    <p class="auth-sent-msg">تم إرسال رابط الدخول إلى بريدك. افحص صندوق الوارد.</p>
+                    <button class="btn secondary full-width" onclick="app.showLoginForm()">
+                        <i class="ph ph-arrow-left"></i> رجوع
+                    </button>
+                </div>
+
+                <div class="auth-form hidden" id="auth-form-loading">
+                    <div class="auth-loading-spinner"></div>
+                    <p class="auth-loading-msg">جاري التحقق...</p>
+                </div>
+            </div>
+
+            <div class="auth-card-footer">
+                <span>مشروع داخلي — جميع البيانات محمية</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container hidden" id="app-container">
         <!-- Sidebar -->
-        <aside class="sidebar">
+        <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
                 <h2><i class="ph ph-briefcase"></i> متتبع المشاريع</h2>
+                <button class="icon-btn sidebar-collapse-btn" onclick="app.toggleSidebar()" title="طي القائمة"><i class="ph ph-caret-right"></i></button>
             </div>
 
             <nav class="sidebar-nav">
@@ -39,6 +90,16 @@
                     </button>
                     <button class="nav-item" data-view="follow-up">
                         <i class="ph ph-bell-ringing"></i> قائمة المتابعة
+                    </button>
+                    <button class="nav-item" data-view="notifications">
+                        <i class="ph ph-bell"></i> الإشعارات
+                        <span class="nav-badge hidden" id="notifications-nav-count">0</span>
+                    </button>
+                    <button class="nav-item" data-view="knowledge-base">
+                        <i class="ph ph-notebook"></i> قاعدة المعرفة
+                    </button>
+                    <button class="nav-item" data-view="expiring-soon">
+                        <i class="ph ph-hourglass-medium"></i> اتفاقيات تنتهي قريباً
                     </button>
                     <button class="nav-item" data-view="matrix">
                         <i class="ph ph-grid-four"></i> مصفوفة الشركاء
@@ -67,14 +128,20 @@
             </nav>
 
             <div class="sidebar-footer">
-                <button class="btn secondary full-width" onclick="app.exportData()">
-                    <i class="ph ph-export"></i> تصدير البيانات (JSON)
+                <button class="btn secondary" onclick="app.exportData()">
+                    <i class="ph ph-export"></i> JSON
                 </button>
-                <button class="btn secondary full-width mt-2" onclick="document.getElementById('import-file').click()">
-                    <i class="ph ph-import"></i> استيراد البيانات
+                <button class="btn secondary" onclick="document.getElementById('import-file').click()">
+                    <i class="ph ph-import"></i> استيراد
                 </button>
                 <input type="file" id="import-file" hidden accept=".json" onchange="app.importData(event)">
-                <button class="btn secondary full-width mt-2" onclick="app.toggleTheme()">
+                <button class="btn secondary" onclick="app.exportExcel()">
+                    <i class="ph ph-file-xls"></i> Excel
+                </button>
+                <button class="btn secondary" onclick="app.openExportModal()">
+                    <i class="ph ph-file-text"></i> سياق
+                </button>
+                <button class="btn secondary" onclick="app.toggleTheme()">
                     <i class="ph ph-moon"></i> المظهر
                 </button>
             </div>
@@ -96,6 +163,20 @@
                         <button class="icon-btn" data-layout="list" title="قائمة"><i
                                 class="ph ph-list-dashes"></i></button>
                     </div>
+                    <button class="btn secondary outline notifications-btn" onclick="app.openNotifications()">
+                        <i class="ph ph-bell"></i>
+                        <span class="notifications-count hidden" id="notifications-bell-count">0</span>
+                    </button>
+                    <span class="auth-status-badge" id="auth-status-badge">وضع محلي</span>
+                    <button class="btn secondary outline" id="auth-login-btn" onclick="app.requestLogin()">
+                        <i class="ph ph-sign-in"></i> تسجيل الدخول
+                    </button>
+                    <button class="btn secondary outline hidden" id="auth-invite-btn" onclick="app.inviteMemberPrompt()">
+                        <i class="ph ph-user-plus"></i> دعوة عضو
+                    </button>
+                    <button class="btn secondary outline hidden" id="auth-logout-btn" onclick="app.logout()">
+                        <i class="ph ph-sign-out"></i> خروج
+                    </button>
                     <button class="btn primary" onclick="app.openTaskModal()">
                         <i class="ph ph-plus"></i> إضافة مهمة
                     </button>
@@ -104,11 +185,19 @@
                         <div class="dropdown-content">
                             <a href="#" onclick="app.createFromTemplate('nda')">NDA (نموذج عدم إفشاء)</a>
                             <a href="#" onclick="app.createFromTemplate('mou')">MOU (مذكرة تفاهم)</a>
+                            <a href="#" onclick="app.createFromTemplate('sow')">SOW (نطاق العمل)</a>
+                            <a href="#" onclick="app.createFromTemplate('rfp')">RFP (طلب عرض أسعار)</a>
                             <a href="#" onclick="app.createFromTemplate('offer')">تقييم عرض مقدم</a>
+                            <a href="#" onclick="app.createFromTemplate('assessment')">تقييم فني</a>
                             <a href="#" onclick="app.createFromTemplate('visit')">زيارة ميدانية</a>
                             <a href="#" onclick="app.createFromTemplate('meeting')">محضر اجتماع</a>
+                            <a href="#" onclick="app.createFromTemplate('handover')">تسليم مشروع</a>
+                            <a href="#" onclick="app.createFromTemplate('change-request')">طلب تغيير</a>
                         </div>
                     </div>
+                    <button class="btn primary outline" onclick="app.startEngagement()">
+                        <i class="ph ph-rocket-launch"></i> بدء ارتباط جهة
+                    </button>
                 </div>
             </header>
 
@@ -116,6 +205,9 @@
                 <!-- Dynamic filters chips will go here -->
                 <div id="active-filters"></div>
             </div>
+
+            <!-- Agreements Summary -->
+            <div class="agreements-summary hidden" id="agreements-summary-bar"></div>
 
             <!-- View Container -->
             <div class="view-container" id="view-container">
@@ -129,14 +221,14 @@
                     <table class="data-table">
                         <thead>
                             <tr>
-                                <th>العنوان</th>
-                                <th>الحالة</th>
-                                <th>الجهة/الوزارة</th>
+                                <th class="sortable" data-sort="title" onclick="app.sortList('title')">العنوان <i class="ph ph-caret-up-down"></i></th>
+                                <th class="sortable" data-sort="status" onclick="app.sortList('status')">الحالة <i class="ph ph-caret-up-down"></i></th>
+                                <th class="sortable" data-sort="entity" onclick="app.sortList('entity')">الجهة/الوزارة <i class="ph ph-caret-up-down"></i></th>
                                 <th>الشريك</th>
                                 <th>القطاعات</th>
-                                <th>تاريخ الاستحقاق</th>
-                                <th>تاريخ المتابعة</th>
-                                <th>المالك</th>
+                                <th class="sortable" data-sort="dueDate" onclick="app.sortList('dueDate')">تاريخ الاستحقاق <i class="ph ph-caret-up-down"></i></th>
+                                <th class="sortable" data-sort="followUp" onclick="app.sortList('followUp')">تاريخ المتابعة <i class="ph ph-caret-up-down"></i></th>
+                                <th class="sortable" data-sort="owner" onclick="app.sortList('owner')">المالك <i class="ph ph-caret-up-down"></i></th>
                             </tr>
                         </thead>
                         <tbody id="list-tbody">
@@ -161,6 +253,33 @@
                     <div class="matrix-content" id="matrix-content">
                         <!-- Matrix content generated via JS -->
                     </div>
+                </div>
+
+                <!-- Knowledge Base View -->
+                <div class="knowledge-base-view hidden" id="knowledge-base-view">
+                    <div class="kb-header">
+                        <h2><i class="ph ph-notebook"></i> قاعدة المعرفة</h2>
+                        <button class="btn primary" onclick="app.addKBEntry()">
+                            <i class="ph ph-plus"></i> إضافة مستند
+                        </button>
+                    </div>
+                    <div class="kb-entries" id="kb-entries"></div>
+                </div>
+
+                <!-- Notifications View -->
+                <div class="notifications-view hidden" id="notifications-view">
+                    <div class="notifications-header">
+                        <h2><i class="ph ph-bell"></i> مركز الإشعارات</h2>
+                        <button class="btn secondary" onclick="app.markAllNotificationsRead()">
+                            <i class="ph ph-checks"></i> تعليم الكل كمقروء
+                        </button>
+                    </div>
+                    <div class="notifications-list" id="notifications-list"></div>
+                </div>
+
+                <!-- Entity Dossier View -->
+                <div class="entity-dossier hidden" id="entity-dossier">
+                    <div id="dossier-content"></div>
                 </div>
             </div>
         </main>
@@ -232,14 +351,45 @@
                         </div>
                     </div>
 
+                    <div class="form-row" id="agreement-fields" style="display:none;">
+                        <div class="form-group">
+                            <label>تاريخ انتهاء الاتفاقية (Expiry Date)</label>
+                            <input type="date" id="task-expiry-date">
+                        </div>
+                    </div>
+
                     <div class="form-group">
-                        <label>المالك (الشخص المسؤول)</label>
+                        <label>المالك (الشخص المسؤول — داخلي)</label>
                         <input type="text" id="task-owner">
                     </div>
 
                     <div class="form-group">
-                        <label>ملاحظات (Notes)</label>
-                        <textarea id="task-notes" rows="3"></textarea>
+                        <label>جهات الاتصال (أشخاص مرتبطون بالمهمة)</label>
+                        <div class="contacts-picker">
+                            <div id="task-contact-chips" class="contact-chips"></div>
+                            <div class="contacts-picker-actions">
+                                <select id="task-contact-select">
+                                    <option value="">— اختر جهة اتصال —</option>
+                                </select>
+                                <button type="button" class="btn secondary" onclick="app.addContactToTask()"><i class="ph ph-plus"></i></button>
+                                <button type="button" class="btn secondary" onclick="app.openContactModal()"><i class="ph ph-user-plus"></i> جديد</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>ملاحظات (Notes) — Markdown</label>
+                        <input type="hidden" id="task-notes">
+                        <div class="notes-section">
+                            <div class="notes-toolbar">
+                                <button type="button" class="btn secondary" onclick="app.addNoteEntry()">
+                                    <i class="ph ph-plus"></i> إضافة ملاحظة
+                                </button>
+                            </div>
+                            <div id="task-notes-entries">
+                                <!-- Rendered via JS -->
+                            </div>
+                        </div>
                     </div>
 
                     <div class="form-group">
@@ -299,6 +449,82 @@
             </div>
         </div>
     </div>
+
+    <!-- Export Context Pack Modal -->
+    <div class="modal-overlay" id="export-modal">
+        <div class="modal" style="max-width:500px;">
+            <div class="modal-header">
+                <h3><i class="ph ph-file-text"></i> تصدير سياق (Context Pack)</h3>
+                <button class="icon-btn" onclick="document.getElementById('export-modal').classList.remove('active')"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>النطاق (Scope)</label>
+                    <select id="export-scope">
+                        <option value="all">الكل — جميع الجهات والمهام</option>
+                        <option value="entity">جهة محددة</option>
+                        <option value="active">النشط فقط — بدون المكتمل والمعلق</option>
+                        <option value="diff">ما تغيّر منذ آخر تصدير</option>
+                    </select>
+                </div>
+                <div class="form-group" id="export-entity-group" style="display:none;">
+                    <label>اختر الجهة</label>
+                    <select id="export-entity-select"></select>
+                </div>
+                <div class="form-group">
+                    <label>العمق (Depth)</label>
+                    <select id="export-depth">
+                        <option value="briefing">ملخص تنفيذي (Briefing) — صفحة واحدة</option>
+                        <option value="working" selected>سياق عمل (Working) — تفصيل متوسط</option>
+                        <option value="full">أرشيف كامل (Full) — كل شيء</option>
+                    </select>
+                </div>
+                <div id="export-preview-stats" class="export-preview-stats"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn secondary" onclick="document.getElementById('export-modal').classList.remove('active')">إلغاء</button>
+                <button class="btn primary" onclick="app.executeExport()"><i class="ph ph-download-simple"></i> تصدير</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Command Palette -->
+    <div class="cmd-palette-overlay" id="cmd-palette">
+        <div class="cmd-palette">
+            <div class="cmd-input-row">
+                <i class="ph ph-magnifying-glass"></i>
+                <input type="text" id="cmd-input" placeholder="بحث سريع... (مهام، جهات، شركاء، جهات اتصال، أوامر)" autocomplete="off">
+                <kbd>Esc</kbd>
+            </div>
+            <div class="cmd-results" id="cmd-results"></div>
+        </div>
+    </div>
+
+    <!-- Undo Toast -->
+    <div class="undo-toast hidden" id="undo-toast">
+        <span id="undo-toast-msg">تم الحذف</span>
+        <button class="btn secondary" onclick="app.undoDelete()">تراجع (Undo)</button>
+    </div>
+
+    <!-- Keyboard Shortcuts Modal -->
+    <div class="modal-overlay" id="shortcuts-modal">
+        <div class="modal" style="max-width:400px;">
+            <div class="modal-header">
+                <h3>اختصارات لوحة المفاتيح</h3>
+                <button class="icon-btn" onclick="document.getElementById('shortcuts-modal').classList.remove('active')"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="shortcut-row"><kbd>N</kbd><span>مهمة جديدة</span></div>
+                <div class="shortcut-row"><kbd>S</kbd> / <kbd>/</kbd><span>البحث</span></div>
+                <div class="shortcut-row"><kbd>Esc</kbd><span>إغلاق النافذة</span></div>
+                <div class="shortcut-row"><kbd>?</kbd><span>هذه القائمة</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Supabase Runtime Config -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
 
     <!-- Application Script -->
     <script src="app.js"></script>
