@@ -32,8 +32,15 @@
                         <input type="email" id="m-auth-email" placeholder="your@email.gov" dir="ltr" autocomplete="email">
                     </div>
                 </div>
+                <div class="m-form-group">
+                    <label>كلمة المرور (اختياري)</label>
+                    <div class="m-input-wrapper">
+                        <i class="ph ph-lock-key"></i>
+                        <input type="password" id="m-auth-password" placeholder="••••••••" dir="ltr" autocomplete="current-password">
+                    </div>
+                </div>
                 <button class="m-btn m-btn-primary m-btn-full" id="m-auth-submit" onclick="ministerApp.submitLogin()">
-                    <i class="ph ph-paper-plane-tilt"></i> إرسال رابط الدخول
+                    <i class="ph ph-sign-in"></i> تسجيل الدخول / إرسال رابط
                 </button>
             </div>
             <div class="m-auth-form hidden" id="m-auth-form-sent">

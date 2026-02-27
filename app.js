@@ -2725,6 +2725,12 @@ function setupEventListeners() {
             if (e.key === "Enter") { e.preventDefault(); app.submitLogin(); }
         });
     }
+    const authPassword = document.getElementById("auth-password");
+    if (authPassword) {
+        authPassword.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") { e.preventDefault(); app.submitLogin(); }
+        });
+    }
 
     // Global Search
     document.getElementById("global-search").addEventListener("input", () => {
@@ -3830,24 +3836,51 @@ const app = {
         }
 
         const emailInput = document.getElementById("auth-email");
+        const passwordInput = document.getElementById("auth-password");
         const email = (emailInput?.value || "").trim();
+        const password = (passwordInput?.value || "").trim();
+        const usePassword = password.length > 0;
         if (!email) { emailInput?.focus(); return; }
 
         const btn = document.getElementById("auth-submit-btn");
         btn.disabled = true;
-        btn.innerHTML = '<i class="ph ph-spinner ph-spin"></i> جاري الإرسال...';
+        btn.innerHTML = usePassword
+            ? '<i class="ph ph-spinner ph-spin"></i> جاري تسجيل الدخول...'
+            : '<i class="ph ph-spinner ph-spin"></i> جاري الإرسال...';
 
-        const { error } = await supabaseSyncState.client.auth.signInWithOtp({
-            email,
-            options: { emailRedirectTo: `${window.location.origin}/` }
-        });
+        let error = null;
+        if (usePassword) {
+            const res = await supabaseSyncState.client.auth.signInWithPassword({
+                email,
+                password
+            });
+            error = res.error;
+        } else {
+            const res = await supabaseSyncState.client.auth.signInWithOtp({
+                email,
+                options: { emailRedirectTo: `${window.location.origin}/` }
+            });
+            error = res.error;
+        }
 
         btn.disabled = false;
-        btn.innerHTML = '<i class="ph ph-paper-plane-tilt"></i> إرسال رابط الدخول';
+        btn.innerHTML = '<i class="ph ph-sign-in"></i> تسجيل الدخول / إرسال رابط';
 
         if (error) {
             const rawMessage = String(error.message || "");
             const lowered = rawMessage.toLowerCase();
+            if (usePassword) {
+                const badCreds =
+                    lowered.includes("invalid login credentials") ||
+                    lowered.includes("invalid_credentials") ||
+                    lowered.includes("email not confirmed");
+                if (badCreds) {
+                    alert("بيانات الدخول غير صحيحة أو الحساب غير مفعل.");
+                } else {
+                    alert("تعذر تسجيل الدخول: " + rawMessage);
+                }
+                return;
+            }
             const rateLimited =
                 lowered.includes("rate") ||
                 lowered.includes("limit") ||
@@ -3861,6 +3894,10 @@ const app = {
             return;
         }
 
+        if (usePassword) {
+            showAuthForm("auth-form-loading");
+            return;
+        }
         showAuthForm("auth-form-sent");
     },
 
@@ -3873,6 +3910,8 @@ const app = {
     },
 
     showLoginForm: () => {
+        const passwordInput = document.getElementById("auth-password");
+        if (passwordInput) passwordInput.value = "";
         showAuthForm("auth-form-login");
     },
 

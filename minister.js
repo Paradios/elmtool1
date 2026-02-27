@@ -1,7 +1,7 @@
 /**
  * Minister Dashboard — Read-only, ministry-scoped, published data only
  * Reads from: minister_projects, minister_milestones, minister_access_scope
- * Role required: minister_viewer
+ * Role required: minister_viewer (or internal owner/admin with scope)
  */
 
 (function () {
@@ -124,11 +124,14 @@
             );
             if (entityIds.length === 0) return null;
 
-            // Defense-in-depth role validation without reading team_members rows.
+            // Allow either minister_viewer or internal owner/admin.
             const { data: isViewer, error: viewerError } = await supabase.rpc("is_minister_viewer", {
                 target_team_id: teamId
             });
-            if (viewerError || !isViewer) return null;
+            const { data: canManage, error: manageError } = await supabase.rpc("can_manage_team", {
+                target_team_id: teamId
+            });
+            if (viewerError || manageError || (!isViewer && !canManage)) return null;
 
             return {
                 team_id: teamId,
@@ -779,21 +782,47 @@
             }
 
             const email = document.getElementById("m-auth-email").value.trim();
+            const password = (document.getElementById("m-auth-password")?.value || "").trim();
+            const usePassword = password.length > 0;
             if (!email) return;
 
             const btn = document.getElementById("m-auth-submit");
             btn.disabled = true;
+            btn.innerHTML = usePassword
+                ? '<i class="ph ph-spinner ph-spin"></i> جاري تسجيل الدخول...'
+                : '<i class="ph ph-spinner ph-spin"></i> جاري الإرسال...';
 
             try {
-                const { error } = await supabase.auth.signInWithOtp({
-                    email,
-                    options: {
-                        emailRedirectTo: `${window.location.origin}/minister/`,
-                    },
-                });
+                let error = null;
+                if (usePassword) {
+                    const res = await supabase.auth.signInWithPassword({ email, password });
+                    error = res.error;
+                } else {
+                    const res = await supabase.auth.signInWithOtp({
+                        email,
+                        options: {
+                            emailRedirectTo: `${window.location.origin}/minister/`,
+                        },
+                    });
+                    error = res.error;
+                }
                 if (error) {
                     const rawMessage = String(error.message || "");
                     const lowered = rawMessage.toLowerCase();
+                    if (usePassword) {
+                        const badCreds =
+                            lowered.includes("invalid login credentials") ||
+                            lowered.includes("invalid_credentials") ||
+                            lowered.includes("email not confirmed");
+                        if (badCreds) {
+                            alert("بيانات الدخول غير صحيحة أو الحساب غير مفعل.");
+                        } else {
+                            alert("تعذر تسجيل الدخول: " + rawMessage);
+                        }
+                        btn.disabled = false;
+                        btn.innerHTML = '<i class="ph ph-sign-in"></i> تسجيل الدخول / إرسال رابط';
+                        return;
+                    }
                     const rateLimited =
                         lowered.includes("rate") ||
                         lowered.includes("limit") ||
@@ -805,16 +834,27 @@
                         alert("حدث خطأ: " + rawMessage);
                     }
                     btn.disabled = false;
+                    btn.innerHTML = '<i class="ph ph-sign-in"></i> تسجيل الدخول / إرسال رابط';
                     return;
                 }
+                if (usePassword) {
+                    showAuthForm("loading");
+                    return;
+                }
+                btn.innerHTML = '<i class="ph ph-sign-in"></i> تسجيل الدخول / إرسال رابط';
                 showAuthForm("sent");
             } catch (e) {
                 alert("حدث خطأ غير متوقع");
                 btn.disabled = false;
+                btn.innerHTML = '<i class="ph ph-sign-in"></i> تسجيل الدخول / إرسال رابط';
             }
         },
 
-        showLoginForm: () => showAuthForm("login"),
+        showLoginForm: () => {
+            const passwordInput = document.getElementById("m-auth-password");
+            if (passwordInput) passwordInput.value = "";
+            showAuthForm("login");
+        },
 
         logout: async () => {
             if (supabase) await supabase.auth.signOut();
@@ -848,6 +888,17 @@
     document.addEventListener("DOMContentLoaded", () => {
         updateThemeToggleUi();
         supabase = initSupabase();
+        const emailInput = document.getElementById("m-auth-email");
+        const passwordInput = document.getElementById("m-auth-password");
+        [emailInput, passwordInput].forEach((el) => {
+            if (!el) return;
+            el.addEventListener("keydown", (e) => {
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                    void window.ministerApp.submitLogin();
+                }
+            });
+        });
         if (supabase) {
             supabase.auth.onAuthStateChange((event, session) => {
                 if (event === "SIGNED_IN" && session?.user) {

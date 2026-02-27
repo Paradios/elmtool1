@@ -37,9 +37,17 @@
                                 autocomplete="email">
                         </div>
                     </div>
+                    <div class="form-group">
+                        <label>كلمة المرور (اختياري)</label>
+                        <div class="auth-input-wrapper">
+                            <i class="ph ph-lock-key"></i>
+                            <input type="password" id="auth-password" placeholder="••••••••" dir="ltr"
+                                autocomplete="current-password">
+                        </div>
+                    </div>
                     <button class="btn primary full-width auth-submit-btn" id="auth-submit-btn"
                         onclick="app.submitLogin()">
-                        <i class="ph ph-paper-plane-tilt"></i> إرسال رابط الدخول
+                        <i class="ph ph-sign-in"></i> تسجيل الدخول / إرسال رابط
                     </button>
                     <div class="auth-divider"><span>أو</span></div>
                     <button class="btn secondary full-width" onclick="app.enterLocalMode()">
