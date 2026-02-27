@@ -13,6 +13,7 @@
         user: null,
         teamId: null,
         entityId: null,
+        entityIds: [],
         entityName: null,
         projects: [],
         milestones: [],
@@ -49,14 +50,27 @@
     /* ─── Auth Flow ───────────────────────────── */
     async function checkAuth() {
         showAuthForm("loading");
-        supabase = initSupabase();
         if (!supabase) {
+            document.getElementById("m-dashboard").classList.add("hidden");
+            document.getElementById("m-auth-gate").classList.remove("hidden");
             showAuthForm("denied");
             return;
         }
 
-        const { data: { session } } = await supabase.auth.getSession();
+        const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+        if (sessionError) {
+            console.error("Failed to fetch auth session", sessionError);
+        }
+
+        const session = sessionData?.session || null;
         if (!session?.user) {
+            state.user = null;
+            state.teamId = null;
+            state.entityId = null;
+            state.entityIds = [];
+            state.entityName = null;
+            document.getElementById("m-dashboard").classList.add("hidden");
+            document.getElementById("m-auth-gate").classList.remove("hidden");
             showAuthForm("login");
             return;
         }
@@ -66,13 +80,18 @@
         // Check minister_viewer role
         const access = await fetchMinisterAccess();
         if (!access) {
+            document.getElementById("m-dashboard").classList.add("hidden");
+            document.getElementById("m-auth-gate").classList.remove("hidden");
             showAuthForm("denied");
             return;
         }
 
         state.teamId = access.team_id;
-        state.entityId = access.entity_id;
-        state.entityName = access.entity_name || "الوزارة";
+        state.entityIds = access.entity_ids || [];
+        state.entityId = state.entityIds[0] || null;
+
+        // Fetch actual entity name(s) for display
+        state.entityName = await fetchEntityName(state.entityIds);
 
         // Show dashboard
         document.getElementById("m-auth-gate").classList.add("hidden");
@@ -83,45 +102,73 @@
 
     async function fetchMinisterAccess() {
         try {
-            // First check team membership with minister_viewer role
-            const { data: membership, error: memberError } = await supabase
-                .from("team_members")
-                .select("team_id, role")
-                .eq("user_id", state.user.id)
-                .eq("role", "minister_viewer")
-                .limit(1)
-                .single();
-
-            if (memberError || !membership) return null;
-
-            // Then fetch scope
-            const { data: scope, error: scopeError } = await supabase
+            // Read scoped access first (RLS allows own scope row only).
+            const { data: scopes, error: scopeError } = await supabase
                 .from("minister_access_scope")
                 .select("team_id, entity_id")
-                .eq("user_id", state.user.id)
-                .eq("team_id", membership.team_id)
-                .limit(1)
-                .single();
+                .eq("user_id", state.user.id);
 
-            if (scopeError || !scope) return null;
+            if (scopeError || !Array.isArray(scopes) || scopes.length === 0) {
+                return null;
+            }
 
-            // Get entity name
-            const { data: entity } = await supabase
-                .from("entities")
-                .select("name")
-                .eq("id", scope.entity_id)
-                .eq("team_id", scope.team_id)
-                .limit(1)
-                .single();
+            // Constrain one dashboard session to one team scope.
+            const teamId = scopes[0].team_id;
+            const entityIds = Array.from(
+                new Set(
+                    scopes
+                        .filter((row) => row.team_id === teamId)
+                        .map((row) => row.entity_id)
+                        .filter(Boolean)
+                )
+            );
+            if (entityIds.length === 0) return null;
+
+            // Defense-in-depth role validation without reading team_members rows.
+            const { data: isViewer, error: viewerError } = await supabase.rpc("is_minister_viewer", {
+                target_team_id: teamId
+            });
+            if (viewerError || !isViewer) return null;
 
             return {
-                team_id: scope.team_id,
-                entity_id: scope.entity_id,
-                entity_name: entity?.name || null,
+                team_id: teamId,
+                entity_ids: entityIds
             };
         } catch (e) {
             console.error("Minister access check failed", e);
             return null;
+        }
+    }
+
+    async function fetchEntityName(entityIds) {
+        if (!supabase || !entityIds || entityIds.length === 0) return "—";
+        try {
+            // Fetch entity names from minister_projects (published data only)
+            // This avoids needing access to the internal entities table
+            const { data } = await supabase
+                .from("minister_projects")
+                .select("entity_id, title")
+                .eq("team_id", state.teamId)
+                .eq("publish_state", "published")
+                .is("deleted_at", null)
+                .in("entity_id", entityIds)
+                .limit(1);
+
+            // If we have published projects, we can use them to identify the ministry
+            // But entity names aren't on minister_projects — try entities table directly
+            const { data: entities } = await supabase
+                .from("entities")
+                .select("id, name")
+                .in("id", entityIds);
+
+            if (entities && entities.length > 0) {
+                if (entities.length === 1) return entities[0].name;
+                return entities.map((e) => e.name).join(" · ");
+            }
+            return "الجهة المختصة";
+        } catch (e) {
+            console.warn("Could not fetch entity name:", e);
+            return "الجهة المختصة";
         }
     }
 
@@ -134,34 +181,87 @@
 
     /* ─── Data Loading ────────────────────────── */
     async function loadDashboardData() {
-        try {
-            const [projectsRes, milestonesRes] = await Promise.all([
-                supabase
-                    .from("minister_projects")
-                    .select("*")
-                    .eq("team_id", state.teamId)
-                    .eq("entity_id", state.entityId)
-                    .eq("publish_state", "published")
-                    .is("deleted_at", null)
-                    .order("updated_at", { ascending: false }),
-                supabase
-                    .from("minister_milestones")
-                    .select("*")
-                    .eq("team_id", state.teamId)
-                    .is("deleted_at", null)
-                    .order("due_date", { ascending: true }),
-            ]);
+        if (!supabase || !state.teamId || !Array.isArray(state.entityIds) || state.entityIds.length === 0) {
+            state.projects = [];
+            state.milestones = [];
+            renderAll();
+            return;
+        }
 
-            state.projects = projectsRes.data || [];
-            // Filter milestones to only those belonging to our published projects
+        try {
+            const { data: projects, error: projectsError } = await supabase
+                .from("minister_projects")
+                .select(
+                    [
+                        "id",
+                        "team_id",
+                        "entity_id",
+                        "source_task_id",
+                        "title",
+                        "progress_percent",
+                        "dashboard_status",
+                        "achievement_summary",
+                        "next_step_summary",
+                        "next_milestone_name",
+                        "next_milestone_date",
+                        "decision_required",
+                        "decision_title",
+                        "decision_due_date",
+                        "decision_impact",
+                        "last_verified_at",
+                        "confidence",
+                        "publish_state",
+                        "published_at",
+                        "updated_at",
+                        "created_at"
+                    ].join(",")
+                )
+                .eq("team_id", state.teamId)
+                .eq("publish_state", "published")
+                .is("deleted_at", null)
+                .in("entity_id", state.entityIds)
+                .order("updated_at", { ascending: false });
+
+            if (projectsError) {
+                console.error("Failed to load minister projects", projectsError);
+                state.projects = [];
+                state.milestones = [];
+                renderAll();
+                return;
+            }
+
+            state.projects = Array.isArray(projects) ? projects : [];
             const projectIds = new Set(state.projects.map((p) => p.id));
-            state.milestones = (milestonesRes.data || []).filter((m) =>
-                projectIds.has(m.project_id)
-            );
+            if (projectIds.size === 0) {
+                state.milestones = [];
+                renderAll();
+                return;
+            }
+
+            const { data: milestones, error: milestonesError } = await supabase
+                .from("minister_milestones")
+                .select("id, project_id, name, due_date, status, public_note, sort_order, updated_at, created_at")
+                .eq("team_id", state.teamId)
+                .is("deleted_at", null)
+                .in("project_id", Array.from(projectIds))
+                .order("sort_order", { ascending: true })
+                .order("due_date", { ascending: true });
+
+            if (milestonesError) {
+                console.error("Failed to load minister milestones", milestonesError);
+                state.milestones = [];
+            } else {
+                state.milestones = Array.isArray(milestones)
+                    ? milestones.filter((m) => projectIds.has(m.project_id))
+                    : [];
+            }
 
             renderAll();
         } catch (e) {
             console.error("Failed to load dashboard data", e);
+            state.projects = [];
+            state.milestones = [];
+            renderAll();
         }
     }
 
@@ -635,11 +735,26 @@
     }
 
     /* ─── Theme Toggle ────────────────────────── */
+    function updateThemeToggleUi() {
+        const btn = document.getElementById("m-theme-toggle-btn");
+        if (!btn) return;
+        const icon = btn.querySelector("i");
+        const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        const isDark = current === "dark";
+        if (icon) {
+            icon.className = `ph ${isDark ? "ph-moon-stars" : "ph-sun-dim"}`;
+        }
+        const label = isDark ? "ليل" : "نهار";
+        btn.title = label;
+        btn.setAttribute("aria-label", label);
+    }
+
     function toggleTheme() {
         const current = document.documentElement.getAttribute("data-theme");
         const next = current === "dark" ? "light" : "dark";
         document.documentElement.setAttribute("data-theme", next);
         localStorage.setItem("minister-theme", next);
+        updateThemeToggleUi();
     }
 
     function applyStoredTheme() {
@@ -647,6 +762,7 @@
         if (stored) {
             document.documentElement.setAttribute("data-theme", stored);
         }
+        updateThemeToggleUi();
     }
 
     /* ─── Print ───────────────────────────────── */
@@ -657,6 +773,11 @@
     /* ─── Public API ──────────────────────────── */
     window.ministerApp = {
         submitLogin: async () => {
+            if (!supabase) {
+                alert("تعذر الاتصال بالخادم.");
+                return;
+            }
+
             const email = document.getElementById("m-auth-email").value.trim();
             if (!email) return;
 
@@ -667,11 +788,22 @@
                 const { error } = await supabase.auth.signInWithOtp({
                     email,
                     options: {
-                        emailRedirectTo: window.location.origin + "/minister",
+                        emailRedirectTo: `${window.location.origin}/minister/`,
                     },
                 });
                 if (error) {
-                    alert("حدث خطأ: " + error.message);
+                    const rawMessage = String(error.message || "");
+                    const lowered = rawMessage.toLowerCase();
+                    const rateLimited =
+                        lowered.includes("rate") ||
+                        lowered.includes("limit") ||
+                        lowered.includes("too many") ||
+                        lowered.includes("over_email_send_rate_limit");
+                    if (rateLimited) {
+                        alert("تم تجاوز حد إرسال البريد حالياً. استخدم رابط الدخول الذي يعمل مسبقاً أو انتظر إعادة المحاولة.");
+                    } else {
+                        alert("حدث خطأ: " + rawMessage);
+                    }
                     btn.disabled = false;
                     return;
                 }
@@ -689,6 +821,7 @@
             state.user = null;
             state.teamId = null;
             state.entityId = null;
+            state.entityIds = [];
             document.getElementById("m-dashboard").classList.add("hidden");
             document.getElementById("m-auth-gate").classList.remove("hidden");
             showAuthForm("login");
@@ -713,16 +846,17 @@
 
     // Listen for auth state changes (handles magic link redirect)
     document.addEventListener("DOMContentLoaded", () => {
+        updateThemeToggleUi();
         supabase = initSupabase();
         if (supabase) {
             supabase.auth.onAuthStateChange((event, session) => {
                 if (event === "SIGNED_IN" && session?.user) {
                     state.user = session.user;
-                    checkAuth();
+                    void checkAuth();
                 }
             });
         }
-        checkAuth();
+        void checkAuth();
     });
 
     // Close drawer on overlay click

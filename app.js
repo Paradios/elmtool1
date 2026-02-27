@@ -3,102 +3,203 @@
  */
 
 const CANONICAL_SECTORS = [
+    // ─── Domain sectors (appear in partner matrix) ───
     {
         key: "general",
         label: "عام",
+        type: "domain",
         aliases: ["general", "عام", "other", "misc", "متنوع"]
     },
     {
         key: "consulting",
         label: "استشارات",
+        type: "domain",
         aliases: ["consulting", "consultancy", "advisory", "استشارات", "استشاري", "استشارية"]
     },
     {
         key: "planning",
         label: "تخطيط",
+        type: "domain",
         aliases: ["planning", "plan", "pm", "pmo", "تخطيط", "ادارة مشروع", "project management"]
     },
     {
         key: "strategy",
         label: "استراتيجية",
+        type: "domain",
         aliases: ["strategy", "strategic", "استراتيجية", "استراتيجيات", "strategic development"]
     },
     {
         key: "infra",
         label: "بنية تحتية",
+        type: "domain",
         aliases: ["infra", "infrastructure", "بنية تحتية", "datacenter", "hosting"]
     },
     {
         key: "network",
         label: "شبكات",
+        type: "domain",
         aliases: ["network", "networks", "networking", "شبكات", "lan", "wan"]
     },
     {
         key: "electricity",
         label: "كهرباء",
+        type: "domain",
         aliases: ["electric", "electricity", "power", "كهرباء"]
     },
     {
         key: "software",
         label: "برمجيات",
+        type: "domain",
         aliases: ["software", "development", "dev", "tech", "برمجيات", "تقني", "tech development"]
     },
     {
         key: "web",
         label: "تطوير ويب",
+        type: "domain",
         aliases: ["web", "website", "web dev", "web development", "تطوير ويب", "موقع"]
     },
     {
         key: "mobile",
         label: "تطبيقات",
+        type: "domain",
         aliases: ["mobile", "app", "app dev", "app development", "تطبيقات", "برمجة تطبيقات"]
     },
     {
         key: "erp",
         label: "ERP",
+        type: "domain",
         aliases: ["erp", "enterprise resource planning", "موارد مؤسسية", "نظام موارد"]
     },
     {
         key: "data",
         label: "بيانات",
+        type: "domain",
         aliases: ["data", "database", "analytics", "bi", "بيانات", "تحليلات", "ذكاء اعمال"]
     },
     {
         key: "ocr",
         label: "OCR",
+        type: "domain",
         aliases: ["ocr", "optical character recognition", "استخراج نص", "تعرف بصري"]
     },
     {
         key: "archiving",
         label: "أرشفة",
+        type: "domain",
         aliases: ["archiving", "archive", "ارشفة", "أرشفة", "digitization", "scan"]
     },
     {
         key: "security",
         label: "أمن",
+        type: "domain",
         aliases: ["security", "cybersecurity", "امن", "أمن", "soc", "siem"]
     },
     {
         key: "operations",
         label: "تشغيل",
+        type: "domain",
         aliases: ["operations", "ops", "operation", "تشغيل", "run"]
     },
     {
         key: "recruiting",
         label: "توظيف",
+        type: "domain",
         aliases: ["recruiting", "recruitment", "hiring", "توظيف", "موارد بشرية"]
     },
     {
         key: "lms",
         label: "LMS",
+        type: "domain",
         aliases: ["lms", "learning management", "training platform", "منصة تعليم"]
     },
     {
         key: "digital-transformation",
         label: "تحول رقمي",
+        type: "domain",
         aliases: ["digital transformation", "dx", "تحول رقمي"]
+    },
+
+    // ─── Activity sectors (team work types — excluded from partner matrix) ───
+    {
+        key: "legal",
+        label: "قانوني",
+        type: "activity",
+        aliases: ["legal", "قانوني", "قانونية", "law", "contract review", "مراجعة عقود", "عقود", "contracts"]
+    },
+    {
+        key: "business-case",
+        label: "حالة عمل",
+        type: "activity",
+        aliases: ["business case", "business-case", "حالة عمل", "حالة أعمال", "bc", "feasibility", "جدوى", "دراسة جدوى"]
+    },
+    {
+        key: "use-case",
+        label: "حالة استخدام",
+        type: "activity",
+        aliases: ["use case", "use-case", "حالة استخدام", "سيناريو", "scenario", "user story"]
+    },
+    {
+        key: "presentation",
+        label: "عرض تقديمي",
+        type: "activity",
+        aliases: ["presentation", "عرض", "عرض تقديمي", "ppt", "deck", "slide", "slides", "pitch"]
+    },
+    {
+        key: "follow-up",
+        label: "متابعة",
+        type: "activity",
+        aliases: ["follow up", "follow-up", "followup", "متابعة", "تنسيق", "coordination", "chase"]
+    },
+    {
+        key: "partnership",
+        label: "شراكة",
+        type: "activity",
+        aliases: ["partnership", "شراكة", "شراكات", "partner development", "alliance", "تحالف"]
+    },
+    {
+        key: "biz-analysis",
+        label: "تحليل أعمال",
+        type: "activity",
+        aliases: ["business analysis", "biz analysis", "تحليل أعمال", "تحليل اعمال", "ba", "requirements", "متطلبات"]
+    },
+    {
+        key: "biz-dev",
+        label: "تطوير أعمال",
+        type: "activity",
+        aliases: ["business development", "biz dev", "bd", "تطوير أعمال", "تطوير اعمال", "growth"]
+    },
+    {
+        key: "research",
+        label: "بحث ودراسة",
+        type: "activity",
+        aliases: ["research", "بحث", "دراسة", "study", "benchmark", "benchmarking", "مقارنة معيارية"]
+    },
+    {
+        key: "procurement",
+        label: "مشتريات",
+        type: "activity",
+        aliases: ["procurement", "مشتريات", "rfq", "rfp", "tender", "مناقصة", "عرض أسعار", "quotation"]
     }
 ];
+
+// Lookup: sector key → type ("domain" or "activity")
+const SECTOR_TYPE_MAP = new Map(
+    CANONICAL_SECTORS.map((s) => [s.key, s.type || "domain"])
+);
+
+function getSectorType(sectorKey) {
+    return SECTOR_TYPE_MAP.get(sectorKey) || "domain";
+}
+
+function isDomainSector(sectorKey) {
+    // Custom (auto-generated) sector keys from unrecognized tags (MOU, NDA, etc.)
+    // should NOT appear as domain sectors in the partner matrix.
+    if (typeof sectorKey === "string" && sectorKey.startsWith("custom_")) {
+        // Only treat as domain if explicitly registered in SECTOR_TYPE_MAP
+        return SECTOR_TYPE_MAP.get(sectorKey) === "domain";
+    }
+    return getSectorType(sectorKey) !== "activity";
+}
 
 const CANONICAL_SECTOR_LABELS = new Map(
     CANONICAL_SECTORS.map((sector) => [sector.key, sector.label])
@@ -111,7 +212,7 @@ const DEFAULT_DOC = {
     entities: [],
     partners: [],
     tasks: [],
-    sectors: CANONICAL_SECTORS.map((sector) => ({ key: sector.key, label: sector.label })),
+    sectors: CANONICAL_SECTORS.map((sector) => ({ key: sector.key, label: sector.label, type: sector.type || "domain" })),
     assignments: [],
     contacts: [],
     knowledgeBase: [],
@@ -130,6 +231,45 @@ const COLUMNS = [
     { id: "Done", title: "مكتمل (Done)", color: "var(--status-done)" },
     { id: "On Hold", title: "معلق (On Hold)", color: "var(--status-hold)" }
 ];
+const MINISTER_STALE_SYNC_DAYS = 7;
+
+const CATEGORY_STATUS_LABELS = {
+    Task: {
+        Now: { label: "Pending", tone: "pending" },
+        Waiting: { label: "Blocked", tone: "blocked" },
+        Review: { label: "Review", tone: "review" },
+        Done: { label: "Completed", tone: "completed" },
+        "On Hold": { label: "On Hold", tone: "hold" }
+    },
+    Project: {
+        Now: { label: "In Progress", tone: "progress" },
+        Waiting: { label: "Pending Dependency", tone: "pending" },
+        Review: { label: "Steering Review", tone: "review" },
+        Done: { label: "Delivered", tone: "completed" },
+        "On Hold": { label: "On Hold", tone: "hold" }
+    },
+    Agreement: {
+        Now: { label: "Draft", tone: "draft" },
+        Waiting: { label: "Pending Signature", tone: "pending" },
+        Review: { label: "Legal Review", tone: "review" },
+        Done: { label: "Signed", tone: "completed" },
+        "On Hold": { label: "On Hold", tone: "hold" }
+    },
+    Meeting: {
+        Now: { label: "Scheduled", tone: "scheduled" },
+        Waiting: { label: "Pending Confirmation", tone: "pending" },
+        Review: { label: "Minutes Review", tone: "review" },
+        Done: { label: "Closed", tone: "completed" },
+        "On Hold": { label: "Deferred", tone: "hold" }
+    },
+    Visit: {
+        Now: { label: "Planned", tone: "scheduled" },
+        Waiting: { label: "Pending Access", tone: "pending" },
+        Review: { label: "Findings Review", tone: "review" },
+        Done: { label: "Completed", tone: "completed" },
+        "On Hold": { label: "Rescheduled", tone: "hold" }
+    }
+};
 
 let store = cloneDefaultDoc();
 let currentLayout = "kanban";
@@ -151,7 +291,8 @@ const supabaseSyncState = {
     syncQueued: false,
     syncTimer: null,
     contactsSchemaMissingNotified: false,
-    notificationsSchemaMissingNotified: false
+    notificationsSchemaMissingNotified: false,
+    ministerProjectsSchemaMissingNotified: false
 };
 
 const simpleModalState = {
@@ -188,8 +329,142 @@ function isAuthenticated() {
     return !!authState.user;
 }
 
+function isLocalModeEnabled() {
+    return localStorage.getItem("tracker_local_mode") === "true";
+}
+
+function clearLocalModeFlags() {
+    localStorage.removeItem("tracker_local_mode");
+    localStorage.removeItem("tracker_local_admin_preview");
+}
+
 function canInviteMembers() {
     return authState.teamRole === "owner" || authState.teamRole === "admin";
+}
+
+function isMinisterViewerRole(role) {
+    return role === "minister_viewer";
+}
+
+function isMinisterViewer() {
+    return isMinisterViewerRole(authState.teamRole);
+}
+
+function resetLocalTrackerData() {
+    store = cloneDefaultDoc();
+    ensureStoreShape();
+    localStorage.removeItem("tracker_data");
+}
+
+function getCategoryStatusMeta(task) {
+    const category = task?.category || "Task";
+    const status = task?.status || "Now";
+    const categoryMap = CATEGORY_STATUS_LABELS[category] || CATEGORY_STATUS_LABELS.Task;
+    return categoryMap[status] || CATEGORY_STATUS_LABELS.Task[status] || {
+        label: status,
+        tone: "pending"
+    };
+}
+
+function getChecklistProgress(task) {
+    const checklist = Array.isArray(task?.checklist) ? task.checklist : [];
+    const done = checklist.filter((item) => item && item.done).length;
+    const total = checklist.length;
+    const percent = total > 0 ? Math.round((done / total) * 100) : 0;
+    let level = "none";
+
+    if (total > 0 && percent === 100) level = "complete";
+    else if (total > 0 && percent >= 50) level = "steady";
+    else if (total > 0) level = "behind";
+
+    return { done, total, percent, level };
+}
+
+function getTaskUrgencyMeta(task, todayString = null) {
+    if (!task?.dueDate || task?.status === "Done") return null;
+
+    const today = todayString || new Date().toISOString().split("T")[0];
+    const due = new Date(`${task.dueDate}T00:00:00`);
+    const dayStart = new Date(`${today}T00:00:00`);
+    const diffDays = Math.ceil((due - dayStart) / 86400000);
+
+    if (diffDays < 0) {
+        return { level: "overdue", label: `متأخر ${Math.abs(diffDays)} يوم` };
+    }
+
+    if (diffDays === 0) {
+        return { level: "urgent", label: "مستحق اليوم" };
+    }
+
+    if (diffDays <= 2) {
+        return { level: "urgent", label: `عاجل خلال ${diffDays} يوم` };
+    }
+
+    if (diffDays <= 7) {
+        return { level: "soon", label: `خلال ${diffDays} أيام` };
+    }
+
+    return null;
+}
+
+function normalizeExportProfile(profile) {
+    return profile === "minister-safe" ? "minister-safe" : "internal";
+}
+
+function getExportProfileMeta(profile) {
+    const normalized = normalizeExportProfile(profile);
+    if (normalized === "minister-safe") {
+        return {
+            id: "minister-safe",
+            label: "وزير (منقح)",
+            redacted: true
+        };
+    }
+
+    return {
+        id: "internal",
+        label: "داخلي (كامل)",
+        redacted: false
+    };
+}
+
+function getMinisterPublishSyncMeta(task, referenceIso = null) {
+    if (!task?.publishedToMinister) return null;
+
+    const rawSyncedAt = task.ministerLastSyncedAt || task.updatedAt || "";
+    if (!rawSyncedAt) {
+        return {
+            stale: true,
+            ageDays: null,
+            label: "آخر مزامنة غير معروفة"
+        };
+    }
+
+    const syncedTs = Date.parse(rawSyncedAt);
+    if (Number.isNaN(syncedTs)) {
+        return {
+            stale: true,
+            ageDays: null,
+            label: "آخر مزامنة غير معروفة"
+        };
+    }
+
+    let referenceTs = Date.now();
+    if (referenceIso) {
+        const parsedRef = Date.parse(referenceIso);
+        if (!Number.isNaN(parsedRef)) {
+            referenceTs = parsedRef;
+        }
+    }
+
+    const ageDays = Math.max(0, Math.floor((referenceTs - syncedTs) / 86400000));
+    const stale = ageDays > MINISTER_STALE_SYNC_DAYS;
+
+    return {
+        stale,
+        ageDays,
+        label: stale ? `آخر مزامنة منذ ${ageDays} يوم` : (ageDays === 0 ? "محدّث اليوم" : `محدّث منذ ${ageDays} يوم`)
+    };
 }
 
 function setAuthStatusBadge(text, connected = false) {
@@ -204,11 +479,22 @@ function updateAuthUi() {
     const loginBtn = document.getElementById("auth-login-btn");
     const logoutBtn = document.getElementById("auth-logout-btn");
     const inviteBtn = document.getElementById("auth-invite-btn");
+    const inviteMinisterBtn = document.getElementById("auth-invite-minister-btn");
+
+    if (isLocalModeEnabled()) {
+        if (loginBtn) loginBtn.classList.remove("hidden");
+        if (logoutBtn) logoutBtn.classList.add("hidden");
+        if (inviteBtn) inviteBtn.classList.add("hidden");
+        if (inviteMinisterBtn) inviteMinisterBtn.classList.add("hidden");
+        setAuthStatusBadge("وضع محلي", false);
+        return;
+    }
 
     if (!supabaseSyncState.enabled) {
         if (loginBtn) loginBtn.classList.add("hidden");
         if (logoutBtn) logoutBtn.classList.add("hidden");
         if (inviteBtn) inviteBtn.classList.add("hidden");
+        if (inviteMinisterBtn) inviteMinisterBtn.classList.add("hidden");
         setAuthStatusBadge("وضع محلي", false);
         return;
     }
@@ -217,6 +503,7 @@ function updateAuthUi() {
         if (loginBtn) loginBtn.classList.remove("hidden");
         if (logoutBtn) logoutBtn.classList.add("hidden");
         if (inviteBtn) inviteBtn.classList.add("hidden");
+        if (inviteMinisterBtn) inviteMinisterBtn.classList.add("hidden");
         setAuthStatusBadge("غير مسجل", false);
         return;
     }
@@ -224,6 +511,7 @@ function updateAuthUi() {
     if (loginBtn) loginBtn.classList.add("hidden");
     if (logoutBtn) logoutBtn.classList.remove("hidden");
     if (inviteBtn) inviteBtn.classList.toggle("hidden", !canInviteMembers());
+    if (inviteMinisterBtn) inviteMinisterBtn.classList.toggle("hidden", !canInviteMembers());
 
     const email = authState.user.email || "مستخدم";
     const role = authState.teamRole || "member";
@@ -295,6 +583,26 @@ function reportNotificationsSchemaGap(error) {
     supabaseSyncState.notificationsSchemaMissingNotified = true;
     console.warn(
         "Notifications sync is disabled because the Supabase schema is missing notifications fields. Run migration 008_tenant_hardening_notifications.sql.",
+        error
+    );
+}
+
+function isMissingMinisterProjectsSchemaError(error) {
+    const message = String(error?.message || "").toLowerCase();
+    if (!message) return false;
+
+    return (
+        (message.includes("public.minister_projects") && message.includes("does not exist")) ||
+        (message.includes("public.minister_projects") && message.includes("schema cache")) ||
+        (message.includes("minister_projects") && message.includes("column"))
+    );
+}
+
+function reportMinisterProjectsSchemaGap(error) {
+    if (supabaseSyncState.ministerProjectsSchemaMissingNotified) return;
+    supabaseSyncState.ministerProjectsSchemaMissingNotified = true;
+    console.warn(
+        "Minister publish metadata is unavailable because minister dashboard schema is missing. Run migrations 009/010/011/012.",
         error
     );
 }
@@ -383,8 +691,26 @@ async function handleSignedInSession(session) {
         return;
     }
 
+    cleanupAuthCallbackUrl();
+
     await bootstrapAuthTeam();
     updateAuthUi();
+
+    if (!authState.teamId || !authState.teamRole) {
+        clearLocalModeFlags();
+        resetLocalTrackerData();
+        showAuthGate();
+        showAuthForm("auth-form-login");
+        return;
+    }
+
+    if (isMinisterViewer()) {
+        clearLocalModeFlags();
+        resetLocalTrackerData();
+        showAuthGate();
+        showAuthForm("auth-form-minister-only");
+        return;
+    }
 
     if (authState.teamId) {
         await hydrateStoreFromSupabase();
@@ -392,7 +718,7 @@ async function handleSignedInSession(session) {
 
     // If auth succeeded, show the app
     if (isAuthenticated()) {
-        localStorage.removeItem("tracker_local_mode");
+        clearLocalModeFlags();
         showApp();
     }
 }
@@ -726,6 +1052,65 @@ async function fetchSupabaseRows(tableName, orderBy) {
     return data || [];
 }
 
+async function fetchMinisterProjectRows() {
+    const client = supabaseSyncState.client;
+    const teamId = getCurrentTeamId();
+    if (!client || !teamId) return [];
+
+    const { data, error } = await client
+        .from("minister_projects")
+        .select("source_task_id,publish_state,published_at,updated_at,last_verified_at,deleted_at")
+        .eq("team_id", teamId)
+        .is("deleted_at", null)
+        .order("updated_at", { ascending: false });
+
+    if (error) {
+        if (isMissingMinisterProjectsSchemaError(error)) {
+            reportMinisterProjectsSchemaGap(error);
+            return [];
+        }
+        throw new Error(`minister_projects: ${error.message}`);
+    }
+
+    return data || [];
+}
+
+function applyMinisterPublishMetadata(tasks, ministerRows) {
+    const latestByTaskId = new Map();
+    (Array.isArray(ministerRows) ? ministerRows : []).forEach((row) => {
+        if (!row?.source_task_id || latestByTaskId.has(row.source_task_id)) return;
+        latestByTaskId.set(row.source_task_id, row);
+    });
+
+    return (Array.isArray(tasks) ? tasks : []).map((task) => {
+        const publishRow = latestByTaskId.get(task.id);
+        if (!publishRow) {
+            return {
+                ...task,
+                publishedToMinister: !!task.publishedToMinister,
+                ministerPublishState: task.ministerPublishState || (task.publishedToMinister ? "published" : ""),
+                ministerLastSyncedAt: task.publishedToMinister
+                    ? (task.ministerLastSyncedAt || "")
+                    : ""
+            };
+        }
+
+        const isPublished = publishRow.publish_state === "published";
+        const lastSyncedAt =
+            publishRow.last_verified_at ||
+            publishRow.updated_at ||
+            publishRow.published_at ||
+            "";
+
+        return {
+            ...task,
+            publishedToMinister: isPublished,
+            ministerPublishState: publishRow.publish_state || "",
+            ministerLastSyncedAt: isPublished ? lastSyncedAt : ""
+        };
+    });
+}
+
 function chunkArray(values, size = 200) {
     const chunks = [];
     for (let i = 0; i < values.length; i += size) {
@@ -927,8 +1312,17 @@ async function hydrateStoreFromSupabase() {
 
             throw error;
         });
+        const ministerProjectsPromise = fetchMinisterProjectRows().catch((error) => {
+            if (isMissingMinisterProjectsSchemaError(error)) {
+                reportMinisterProjectsSchemaGap(error);
+                return [];
+            }
 
-        const [entitiesRows, partnersRows, sectorsRows, tasksRows, assignmentRows, knowledgeRows, contactsRows, notificationsRows] =
+            console.warn("Could not load minister publish metadata.", error);
+            return [];
+        });
+
+        const [entitiesRows, partnersRows, sectorsRows, tasksRows, assignmentRows, knowledgeRows, contactsRows, notificationsRows, ministerProjectRows] =
             await Promise.all([
                 fetchSupabaseRows("entities", "name"),
                 fetchSupabaseRows("partners", "name"),
@@ -937,14 +1331,18 @@ async function hydrateStoreFromSupabase() {
                 fetchSupabaseRows("assignments", "updated_at"),
                 fetchSupabaseRows("knowledge_base", "updated_at"),
                 contactsPromise,
-                notificationsPromise
+                notificationsPromise,
+                ministerProjectsPromise
             ]);
 
         const remoteDoc = {
             entities: entitiesRows.map(mapEntityFromRow),
             partners: partnersRows.map(mapPartnerFromRow),
             sectors: sectorsRows.map(mapSectorFromRow),
-            tasks: tasksRows.map(mapTaskFromRow),
+            tasks: applyMinisterPublishMetadata(
+                tasksRows.map(mapTaskFromRow),
+                ministerProjectRows
+            ),
             assignments: assignmentRows.map(mapAssignmentFromRow),
             knowledgeBase: knowledgeRows.map(mapKnowledgeEntryFromRow),
             contacts: contactsRows.map(mapContactFromRow),
@@ -1010,7 +1408,7 @@ function loadData() {
     refreshSystemNotifications();
 
     if (!store.theme) store.theme = "light";
-    document.documentElement.setAttribute("data-theme", store.theme);
+    applyTheme(store.theme);
 }
 
 function saveData() {
@@ -1167,9 +1565,11 @@ function ensureSectorExists(key, preferredLabel) {
 
     const exists = store.sectors.find((sector) => sector.key === key);
     if (!exists) {
+        const type = SECTOR_TYPE_MAP.get(key) || (key.startsWith("custom_") ? "custom" : "domain");
         store.sectors.push({
             key,
-            label: preferredLabel || getCanonicalSectorLabel(key)
+            label: preferredLabel || getCanonicalSectorLabel(key),
+            type
         });
     } else if (!exists.label && preferredLabel) {
         exists.label = preferredLabel;
@@ -1401,6 +1801,7 @@ function ensureStoreShape() {
     if (!store.settings) store.settings = {};
     if (!store.settings.defaultFollowUpDays) store.settings.defaultFollowUpDays = 7;
     if (!store.settings.lastExportTimestamp) store.settings.lastExportTimestamp = null;
+    if (!store.settings.exportProfile) store.settings.exportProfile = "internal";
 
     ["entities", "partners", "sectors", "tasks", "assignments", "knowledge_base", "contacts", "notifications"].forEach((tableName) => {
         if (!Array.isArray(store.pendingDeletes[tableName])) {
@@ -1789,6 +2190,43 @@ function getScopedExportData(scope, entityId = "") {
     return { tasks, entities, contacts, partners, knowledgeBase, includeKB, lastExport };
 }
 
+function getProfiledExportData(scope, entityId = "", profile = "internal") {
+    const scoped = getScopedExportData(scope, entityId);
+    const profileMeta = getExportProfileMeta(profile);
+
+    if (!profileMeta.redacted) {
+        return {
+            ...scoped,
+            profile: profileMeta.id,
+            redacted: false
+        };
+    }
+
+    const ministerTasks = scoped.tasks.filter((task) => task.publishedToMinister);
+    const entityIds = new Set(ministerTasks.map((task) => task.entityId).filter(Boolean));
+    const entities = scoped.entities.filter((entity) => {
+        if (scope === "entity" && entityId) return entity.id === entityId;
+        return entityIds.has(entity.id);
+    });
+
+    const partnerIds = new Set();
+    ministerTasks.forEach((task) => {
+        getTaskPartnerIds(task).forEach((partnerId) => partnerIds.add(partnerId));
+    });
+
+    return {
+        ...scoped,
+        tasks: ministerTasks,
+        entities,
+        partners: scoped.partners.filter((partner) => partnerIds.has(partner.id)),
+        contacts: [],
+        knowledgeBase: [],
+        includeKB: false,
+        profile: profileMeta.id,
+        redacted: true
+    };
+}
+
 function getUnreadNotificationsCount() {
     return (store.notifications || []).filter(
         (notification) => notification && notification.status === "unread" && !notification.deletedAt
@@ -2090,29 +2528,106 @@ function escapeHtml(value) {
         .replace(/'/g, "&#039;");
 }
 
+function applyTheme(theme) {
+    const safeTheme = theme === "dark" ? "dark" : "light";
+    store.theme = safeTheme;
+    document.documentElement.setAttribute("data-theme", safeTheme);
+    updateThemeToggleUi();
+}
+
+function updateThemeToggleUi() {
+    const button = document.getElementById("theme-toggle-btn");
+    const icon = document.getElementById("theme-toggle-icon");
+    const label = document.getElementById("theme-toggle-label");
+    const isDark = store.theme === "dark";
+
+    if (icon) {
+        icon.className = `ph ${isDark ? "ph-moon-stars" : "ph-sun-dim"}`;
+    }
+    if (label) {
+        label.textContent = isDark ? "ليل" : "نهار";
+    }
+    if (button) {
+        button.title = isDark ? "ليل" : "نهار";
+    }
+}
+
+function hasAuthCallbackInUrl() {
+    const hash = window.location.hash || "";
+    const search = window.location.search || "";
+    return (
+        hash.includes("access_token=") ||
+        hash.includes("refresh_token=") ||
+        search.includes("code=") ||
+        search.includes("token_hash=")
+    );
+}
+
+function cleanupAuthCallbackUrl() {
+    try {
+        const url = new URL(window.location.href);
+        let changed = false;
+
+        if (url.hash && (url.hash.includes("access_token=") || url.hash.includes("refresh_token="))) {
+            url.hash = "";
+            changed = true;
+        }
+
+        [
+            "code",
+            "token_hash",
+            "type",
+            "access_token",
+            "refresh_token",
+            "expires_at",
+            "expires_in",
+            "token_type",
+            "sb"
+        ].forEach((key) => {
+            if (url.searchParams.has(key)) {
+                url.searchParams.delete(key);
+                changed = true;
+            }
+        });
+
+        if (changed) {
+            const cleanUrl = `${url.pathname}${url.search}${url.hash}`;
+            window.history.replaceState({}, document.title, cleanUrl);
+        }
+    } catch (error) {
+        console.warn("Failed to clean auth callback URL.", error);
+    }
+}
+
 // --- Setup ---
 document.addEventListener("DOMContentLoaded", async () => {
     cacheSimpleModalDefaults();
     loadData();
     setupEventListeners();
 
-    // Check if we have a stored local mode preference
     const localMode = localStorage.getItem("tracker_local_mode");
+    const hasAuthCallback = hasAuthCallbackInUrl();
 
-    if (localMode === "true") {
-        // User previously chose local mode — skip auth, show app
+    if (localMode === "true" && !hasAuthCallback) {
         showApp();
+        updateAuthUi();
     } else {
-        // Show loading state in auth gate
+        if (localMode === "true" && hasAuthCallback) {
+            // Do not let local mode block Supabase magic-link callback processing.
+            clearLocalModeFlags();
+        }
         showAuthForm("auth-form-loading");
         await initializeAuth();
         if (isAuthenticated()) {
-            showApp();
+            if (isMinisterViewer()) {
+                showAuthGate();
+                showAuthForm("auth-form-minister-only");
+            } else {
+                showApp();
+            }
         } else {
-            // Check if Supabase is even configured
             const config = getSupabaseConfig();
             if (!config) {
-                // No Supabase config — go straight to app in local mode
                 showApp();
             } else {
                 showAuthForm("auth-form-login");
@@ -2287,6 +2802,25 @@ function renderAll() {
     renderActiveFilters();
 }
 
+function getSidebarViewCounts() {
+    const today = new Date().toISOString().split("T")[0];
+    const nextWeek = new Date();
+    nextWeek.setDate(nextWeek.getDate() + 7);
+    const nextWeekString = nextWeek.toISOString().split("T")[0];
+
+    return {
+        "all-tasks": store.tasks.length,
+        portfolio: store.tasks.filter((task) => task.category === "Project").length,
+        agreements: store.tasks.filter((task) => task.category === "Agreement").length,
+        "due-week": store.tasks.filter(
+            (task) => task.dueDate && task.dueDate >= today && task.dueDate <= nextWeekString
+        ).length,
+        "follow-up": store.tasks.filter(
+            (task) => task.followUp && task.followUp <= today && task.status !== "Done"
+        ).length
+    };
+}
+
 function renderSidebar() {
     const entitiesList = document.getElementById("entities-list");
     entitiesList.innerHTML = store.entities
@@ -2295,8 +2829,11 @@ function renderSidebar() {
             return `
         <li class="${currentFilter.entityId === entity.id ? "active-filter" : ""}">
             <span onclick="app.setFilter('entity', '${entity.id}')" style="flex:1;cursor:pointer">${escapeHtml(entity.name)}</span>
-            <span class="sidebar-count">${count}</span>
-            <button class="icon-btn xs dossier-btn" onclick="event.stopPropagation(); app.viewEntityDossier('${entity.id}')" title="ملف الجهة"><i class="ph ph-identification-card"></i></button>
+            <div class="nav-item-actions">
+                <span class="sidebar-count">${count}</span>
+                <button class="icon-btn xs dossier-btn" onclick="event.stopPropagation(); app.openEntityModal('${entity.id}')" title="تعديل الجهة"><i class="ph ph-pencil-simple"></i></button>
+                <button class="icon-btn xs dossier-btn" onclick="event.stopPropagation(); app.viewEntityDossier('${entity.id}')" title="ملف الجهة"><i class="ph ph-identification-card"></i></button>
+            </div>
         </li>
     `;
         })
@@ -2307,15 +2844,38 @@ function renderSidebar() {
         .map((partner) => {
             const count = store.tasks.filter((t) => taskHasPartner(t, partner.id)).length;
             return `
-        <li onclick="app.setFilter('partner', '${partner.id}')" class="${
-                currentFilter.partnerId === partner.id ? "active-filter" : ""
-            }">
-            <span>${escapeHtml(partner.name)}</span>
-            <span class="sidebar-count">${count}</span>
+        <li class="${currentFilter.partnerId === partner.id ? "active-filter" : ""}">
+            <span onclick="app.setFilter('partner', '${partner.id}')" style="flex:1;cursor:pointer">${escapeHtml(partner.name)}</span>
+            <div class="nav-item-actions">
+                <span class="sidebar-count">${count}</span>
+                <button class="icon-btn xs dossier-btn" onclick="event.stopPropagation(); app.openPartnerModal('${partner.id}')" title="تعديل الشريك"><i class="ph ph-pencil-simple"></i></button>
+            </div>
         </li>
     `;
         })
         .join("");
+
+    const viewCounts = getSidebarViewCounts();
+    document.querySelectorAll(".nav-item[data-view]").forEach((button) => {
+        const view = button.getAttribute("data-view");
+        if (!view || view === "notifications") return;
+
+        const count = viewCounts[view];
+        let badge = button.querySelector(".nav-badge.view-count");
+        if (typeof count !== "number") {
+            if (badge) badge.remove();
+            return;
+        }
+
+        if (!badge) {
+            badge = document.createElement("span");
+            badge.className = "nav-badge view-count";
+            button.appendChild(badge);
+        }
+
+        badge.textContent = String(count);
+        badge.classList.toggle("hidden", count === 0);
+    });
 
     const unreadCount = getUnreadNotificationsCount();
     const navCount = document.getElementById("notifications-nav-count");
@@ -2541,20 +3101,25 @@ function highlightSearch(text) {
 function generateCardHtml(task) {
     const entity = getEntityName(task.entityId);
     const partnerNames = getTaskPartnerNames(task);
-    const sectors = getTaskSectorKeys(task).map((key) => getSectorLabel(key));
+    const sectorKeys = getTaskSectorKeys(task);
+    const sectors = sectorKeys.map((key) => getSectorLabel(key));
+    const statusMeta = getCategoryStatusMeta(task);
+    const urgencyMeta = getTaskUrgencyMeta(task);
+    const checklist = getChecklistProgress(task);
+    const ministerSyncMeta = getMinisterPublishSyncMeta(task);
 
     // Category badge color
     const catClass = { Agreement: "badge-agreement", Project: "badge-project", Meeting: "badge-meeting", Visit: "badge-visit", Task: "badge-task" }[task.category] || "badge-task";
     let badges = `<span class="badge category ${catClass}">${escapeHtml(task.category || "Task")}</span>`;
+    badges += `<span class="badge status-label status-${statusMeta.tone}">${escapeHtml(statusMeta.label)}</span>`;
 
     if (entity && entity !== "-") badges += `<span class="badge entity">${escapeHtml(entity)}</span>`;
 
     if (partnerNames.length > 0) {
         const firstPartners = partnerNames.slice(0, 2);
         const overflow = partnerNames.length - firstPartners.length;
-        badges += `<span class="badge partner">${escapeHtml(firstPartners.join("، "))}${
-            overflow > 0 ? ` +${overflow}` : ""
-        }</span>`;
+        badges += `<span class="badge partner">${escapeHtml(firstPartners.join("، "))}${overflow > 0 ? ` +${overflow}` : ""
+            }</span>`;
     }
 
     // Follow up queue logic
@@ -2563,56 +3128,75 @@ function generateCardHtml(task) {
         badges += `<span class="badge due"><i class="ph ph-warning"></i> متابعة مطلوبة!</span>`;
     }
 
-    // Checklist progress
-    const checkDone = (task.checklist || []).filter((c) => c.done).length;
-    const checkTotal = (task.checklist || []).length;
-    if (checkTotal > 0) {
-        badges += `<span class="badge checklist-progress-badge"><i class="ph ph-checks"></i> ${checkDone}/${checkTotal}</span>`;
+    if (urgencyMeta) {
+        const urgencyIcon = urgencyMeta.level === "overdue" ? "ph-warning-octagon" : "ph-warning-circle";
+        badges += `<span class="badge urgency-badge urgency-${urgencyMeta.level}"><i class="ph ${urgencyIcon}"></i> ${escapeHtml(urgencyMeta.label)}</span>`;
     }
 
-    sectors.forEach((label) => {
-        badges += `<span class="badge tag badge-sector"><i class="ph ph-grid-four"></i> ${escapeHtml(label)}</span>`;
+    if (checklist.total > 0) {
+        badges += `<span class="badge checklist-progress-badge checklist-${checklist.level}"><i class="ph ph-checks"></i> ${checklist.done}/${checklist.total}</span>`;
+    }
+
+    sectorKeys.forEach((key, idx) => {
+        const label = sectors[idx];
+        const isActivity = getSectorType(key) === "activity";
+        const icon = isActivity ? "ph-lightning" : "ph-grid-four";
+        const badgeCls = isActivity ? "badge tag badge-activity" : "badge tag badge-sector";
+        badges += `<span class="${badgeCls}" onclick="event.stopPropagation(); app.setFilter('sector', '${key}')" style="cursor:pointer;" title="فلترة حسب: ${escapeHtml(label)}"><i class="ph ${icon}"></i> ${escapeHtml(label)}</span>`;
     });
 
-    // Due date color
-    let dueDateClass = "";
-    if (task.dueDate) {
-        const diffDays = Math.ceil((new Date(task.dueDate) - new Date()) / 86400000);
-        if (diffDays < 0) dueDateClass = "due-overdue";
-        else if (diffDays <= 3) dueDateClass = "due-urgent";
-        else dueDateClass = "due-ok";
+    if (task.publishedToMinister) {
+        badges += `<span class="badge publish-badge"><i class="ph ph-shield-check"></i> منشور للوزير</span>`;
+        if (ministerSyncMeta?.stale) {
+            badges += `<span class="badge minister-stale-badge" title="${escapeHtml(ministerSyncMeta.label || "")}"><i class="ph ph-clock-countdown"></i> تحديث الوزير متأخر</span>`;
+        }
     }
 
-    // Checklist progress bar
-    const progressPercent = checkTotal > 0 ? Math.round((checkDone / checkTotal) * 100) : 0;
-    const progressBar = checkTotal > 0
-        ? `<div class="checklist-progress-bar"><div class="checklist-progress-fill" style="width:${progressPercent}%"></div></div>`
-        : "";
+    let dueDateClass = "";
+    if (task.dueDate) {
+        if (urgencyMeta?.level === "overdue") dueDateClass = "due-overdue";
+        else if (urgencyMeta?.level === "urgent" || urgencyMeta?.level === "soon") dueDateClass = "due-urgent";
+        else dueDateClass = "due-ok";
+    }
 
     // Quick status select
     const statusOptions = COLUMNS.map(
         (col) => `<option value="${col.id}" ${task.status === col.id ? "selected" : ""}>${col.title.split("(")[0].trim()}</option>`
     ).join("");
 
+    const cardClasses = ["task-card"];
+    if (urgencyMeta) cardClasses.push(`urgency-${urgencyMeta.level}`);
+    if (checklist.total > 0) cardClasses.push(`checklist-${checklist.level}`);
+    if (ministerSyncMeta?.stale) cardClasses.push("minister-stale");
+
     return `
-        <div class="task-card" draggable="true" ondragstart="app.drag(event, '${task.id}')" onclick="app.openTaskModal('${task.id}')">
+        <div class="${cardClasses.join(" ")}" draggable="true" ondragstart="app.drag(event, '${task.id}')" onclick="app.openTaskModal('${task.id}')">
             <div class="card-header">
                 <i class="ph ph-dots-six-vertical drag-handle"></i>
                 <div class="card-title">${highlightSearch(task.title)}</div>
             </div>
+            ${checklist.total > 0 ? `
+            <div class="card-progress-container">
+                <div class="card-progress-head">
+                    <span>المهام الفرعية</span>
+                    <span>${checklist.done}/${checklist.total} · ${checklist.percent}%</span>
+                </div>
+                <div class="checklist-progress-bar">
+                    <div class="checklist-progress-fill checklist-${checklist.level}" style="width: ${checklist.percent}%"></div>
+                </div>
+            </div>
+            ` : ''}
             <div class="card-badges" style="margin-top:0.5rem;">
                 ${badges}
             </div>
-            ${progressBar}
             <div class="card-footer">
                 <div class="card-meta">
                     <i class="ph ph-user"></i> ${escapeHtml(task.owner || "غير محدد")}
                 </div>
-                ${
-                    task.dueDate
-                        ? `<div class="card-meta ${dueDateClass}"><i class="ph ph-calendar"></i> ${escapeHtml(task.dueDate)}</div>`
-                        : ""
-                }
+                ${task.dueDate
+            ? `<div class="card-meta ${dueDateClass}"><i class="ph ph-calendar"></i> ${escapeHtml(task.dueDate)}</div>`
+            : ""
+        }
                 <select class="quick-status-select" onclick="event.stopPropagation()"
                     onchange="event.stopPropagation(); app.quickStatusChange('${task.id}', this.value)">
                     ${statusOptions}
@@ -2647,11 +3231,12 @@ function renderList(tasks) {
             const sectors = getTaskSectorKeys(task)
                 .map((key) => getSectorLabel(key))
                 .join("، ");
+            const statusMeta = getCategoryStatusMeta(task);
 
             return `
             <tr onclick="app.openTaskModal('${task.id}')">
                 <td style="font-weight:600;">${escapeHtml(task.title)}</td>
-                <td><span class="badge" style="background:#f1f5f9; color:#334155;">${escapeHtml(task.status)}</span></td>
+                <td><span class="badge status-label status-${statusMeta.tone}">${escapeHtml(statusMeta.label)}</span></td>
                 <td>${escapeHtml(entity || "-")}</td>
                 <td>${escapeHtml(partners)}</td>
                 <td>${escapeHtml(sectors || "-")}</td>
@@ -2687,6 +3272,7 @@ function getMatrixSectorKeys() {
     }
 
     return Array.from(sectorKeys)
+        .filter((key) => isDomainSector(key)) // Exclude activity sectors from matrix
         .map((key) => ({ key, label: getSectorLabel(key) }))
         .sort((a, b) => {
             if (a.key === "general") return -1;
@@ -2792,11 +3378,10 @@ function renderCapabilityHeatmap() {
                         partner.name
                     )} في قطاع ${escapeHtml(sector.label)}">
                                 <i class="ph ph-check"></i>
-                                ${
-                                    workload > 0
-                                        ? `<span class="matrix-workload">${workload}</span>`
-                                        : ""
-                                }
+                                ${workload > 0
+                            ? `<span class="matrix-workload">${workload}</span>`
+                            : ""
+                        }
                             </button>
                         </td>
                     `;
@@ -2887,11 +3472,10 @@ function renderProjectAssignmentBoard() {
 
                             const assignmentBadges = assignments.length
                                 ? assignments
-                                      .map((assignment) => {
-                                          const partnerName = getPartnerName(assignment.partnerId);
-                                          return `
-                                            <span class="assignment-badge ${
-                                                assignment.role === "primary" ? "primary" : "secondary"
+                                    .map((assignment) => {
+                                        const partnerName = getPartnerName(assignment.partnerId);
+                                        return `
+                                            <span class="assignment-badge ${assignment.role === "primary" ? "primary" : "secondary"
                                             }">
                                                 ${escapeHtml(partnerName)}
                                                 <button class="assignment-remove" title="إلغاء الإسناد" onclick="event.stopPropagation(); app.removeAssignment('${assignment.id}')">
@@ -2899,8 +3483,8 @@ function renderProjectAssignmentBoard() {
                                                 </button>
                                             </span>
                                         `;
-                                      })
-                                      .join("")
+                                    })
+                                    .join("")
                                 : `<span class="assignment-gap-label"><i class="ph ph-warning-circle"></i> غير مسند</span>`;
 
                             const emptyOptionLabel = assignments.length
@@ -2921,9 +3505,8 @@ function renderProjectAssignmentBoard() {
                                     </div>
                                     <div class="assignment-slot-body">
                                         <div class="assignment-badges">${assignmentBadges}</div>
-                                        <select class="assignment-select" onchange="app.assignPartnerToSector('${task.id}', '${sector.key}', this.value, '${
-                                assignments.length ? "backup" : "primary"
-                            }')">
+                                        <select class="assignment-select" onchange="app.assignPartnerToSector('${task.id}', '${sector.key}', this.value, '${assignments.length ? "backup" : "primary"
+                                }')">
                                             <option value="">${emptyOptionLabel}</option>
                                             ${options}
                                         </select>
@@ -2939,9 +3522,8 @@ function renderProjectAssignmentBoard() {
                                 <div>
                                     <h4>${escapeHtml(task.title)}</h4>
                                     <p>
-                                        الحالة: ${escapeHtml(task.status || "-")} ${
-                        task.dueDate ? `• الاستحقاق: ${escapeHtml(task.dueDate)}` : ""
-                    }
+                                        الحالة: ${escapeHtml(task.status || "-")} ${task.dueDate ? `• الاستحقاق: ${escapeHtml(task.dueDate)}` : ""
+                        }
                                     </p>
                                 </div>
                                 <button class="btn secondary" onclick="app.openTaskModal('${task.id}')">
@@ -3144,19 +3726,17 @@ function renderNotificationsView() {
                         <p>${escapeHtml(notification.message || "")}</p>
                         <div class="notification-meta">
                             <span><i class="ph ph-calendar"></i> ${escapeHtml(dueDate)}</span>
-                            ${
-    notification.taskId
-        ? `<button class="btn secondary xs" onclick="app.openTaskModal('${notification.taskId}')"><i class="ph ph-arrow-up-right"></i> فتح المهمة</button>`
-        : ""
-}
+                            ${notification.taskId
+                    ? `<button class="btn secondary xs" onclick="app.openTaskModal('${notification.taskId}')"><i class="ph ph-arrow-up-right"></i> فتح المهمة</button>`
+                    : ""
+                }
                         </div>
                     </div>
                     <div class="notification-actions">
-                        ${
-    isUnread
-        ? `<button class="btn secondary xs" onclick="app.markNotificationRead('${notification.id}')"><i class="ph ph-check"></i> تمت القراءة</button>`
-        : ""
-}
+                        ${isUnread
+                    ? `<button class="btn secondary xs" onclick="app.markNotificationRead('${notification.id}')"><i class="ph ph-check"></i> تمت القراءة</button>`
+                    : ""
+                }
                         <button class="btn secondary xs" onclick="app.dismissNotification('${notification.id}')"><i class="ph ph-eye-slash"></i> إخفاء</button>
                     </div>
                 </article>
@@ -3188,9 +3768,10 @@ function renderActiveFilters() {
     }
 
     if (currentFilter.sectorKey) {
+        const sectorFilterType = getSectorType(currentFilter.sectorKey) === "activity" ? "نشاط" : "قطاع";
         chips.push(`
             <div class="filter-chip">
-                قطاع: ${escapeHtml(getSectorLabel(currentFilter.sectorKey))}
+                ${sectorFilterType}: ${escapeHtml(getSectorLabel(currentFilter.sectorKey))}
                 <i class="ph ph-x close" onclick="app.clearSingleFilter('sectorKey')"></i>
             </div>
         `);
@@ -3231,7 +3812,12 @@ function populateSelects() {
 // --- API Logic for interactions ---
 
 const app = {
+    isLocalMode: () => isLocalModeEnabled(),
+    escapeHtml: (value) => escapeHtml(value),
+
     requestLogin: async () => {
+        // Exit local mode to allow real auth/session flow.
+        clearLocalModeFlags();
         // If already in-app, show the gate for re-login
         showAuthGate();
         showAuthForm("auth-form-login");
@@ -3253,14 +3839,25 @@ const app = {
 
         const { error } = await supabaseSyncState.client.auth.signInWithOtp({
             email,
-            options: { emailRedirectTo: window.location.href }
+            options: { emailRedirectTo: `${window.location.origin}/` }
         });
 
         btn.disabled = false;
         btn.innerHTML = '<i class="ph ph-paper-plane-tilt"></i> إرسال رابط الدخول';
 
         if (error) {
-            alert("تعذر إرسال رابط الدخول: " + error.message);
+            const rawMessage = String(error.message || "");
+            const lowered = rawMessage.toLowerCase();
+            const rateLimited =
+                lowered.includes("rate") ||
+                lowered.includes("limit") ||
+                lowered.includes("too many") ||
+                lowered.includes("over_email_send_rate_limit");
+            if (rateLimited) {
+                alert("تجاوزت حد إرسال البريد في Supabase حالياً. أعد المحاولة لاحقاً أو استخدم جلسة مسجلة مسبقاً.");
+            } else {
+                alert("تعذر إرسال رابط الدخول: " + rawMessage);
+            }
             return;
         }
 
@@ -3268,7 +3865,10 @@ const app = {
     },
 
     enterLocalMode: () => {
+        resetLocalTrackerData();
         localStorage.setItem("tracker_local_mode", "true");
+        localStorage.removeItem("tracker_local_admin_preview");
+        updateAuthUi();
         showApp();
     },
 
@@ -3289,7 +3889,8 @@ const app = {
         authState.teamId = null;
         authState.teamRole = null;
         supabaseSyncState.hydrated = false;
-        localStorage.removeItem("tracker_local_mode");
+        clearLocalModeFlags();
+        resetLocalTrackerData();
         updateAuthUi();
         showAuthGate();
         showAuthForm("auth-form-login");
@@ -3306,15 +3907,21 @@ const app = {
             return;
         }
 
-        const email = prompt("أدخل بريد العضو (يجب أن يكون سجل الدخول مرة واحدة على الأقل):");
-        if (!email) return;
-
-        const roleInput = prompt("الدور: owner أو admin أو member", "member");
+        const roleInput = prompt("الدور: owner أو admin أو member أو minister_viewer", "member");
         const role = (roleInput || "member").trim().toLowerCase();
-        if (!["owner", "admin", "member"].includes(role)) {
-            alert("دور غير صالح. استخدم owner أو admin أو member.");
+        if (!["owner", "admin", "member", "minister_viewer"].includes(role)) {
+            alert("دور غير صالح. استخدم owner أو admin أو member أو minister_viewer.");
             return;
         }
+
+        // Minister viewer gets a dedicated modal for deterministic onboarding
+        if (role === "minister_viewer") {
+            app.openMinisterInviteModal();
+            return;
+        }
+
+        const email = prompt("أدخل بريد العضو (يجب أن يكون سجل الدخول مرة واحدة على الأقل):");
+        if (!email) return;
 
         const { data, error } = await supabaseSyncState.client.rpc("add_team_member_by_email", {
             member_email: email.trim(),
@@ -3332,6 +3939,217 @@ const app = {
         }
 
         alert("تمت إضافة العضو بنجاح.");
+    },
+
+    configureMinisterScopePrompt: async (userId, memberEmail = "") => {
+        if (!supabaseSyncState.client || !getCurrentTeamId()) {
+            alert("تمت إضافة الوزير. خصص نطاق الوزارة لاحقاً من Supabase.");
+            return;
+        }
+        if (!userId) {
+            alert("تمت إضافة الوزير، لكن لا يمكن تحديد معرف المستخدم تلقائياً. خصص نطاق الوزارة يدوياً من Supabase.");
+            return;
+        }
+
+        const entities = Array.isArray(store.entities) ? store.entities : [];
+        if (entities.length === 0) {
+            alert("تمت إضافة الوزير، لكن لا توجد جهات/وزارات في النظام بعد لتعيين النطاق.");
+            return;
+        }
+
+        const optionsText = entities
+            .map((entity, index) => `${index + 1}) ${entity.name}`)
+            .join("\n");
+        const raw = prompt(
+            `تمت إضافة ${memberEmail || "الوزير"}.\nاختر رقم الجهة/الوزارة المسموح بها (يمكن أكثر من رقم مفصول بفاصلة):\n\n${optionsText}`,
+            "1"
+        );
+        if (!raw) {
+            alert("تمت إضافة الوزير بدون نطاق. عيّن النطاق لاحقاً من قاعدة البيانات.");
+            return;
+        }
+
+        const selectedIndexes = Array.from(
+            new Set(
+                raw
+                    .split(",")
+                    .map((value) => Number.parseInt(value.trim(), 10))
+                    .filter((value) => Number.isInteger(value) && value >= 1 && value <= entities.length)
+            )
+        );
+
+        if (selectedIndexes.length === 0) {
+            alert("لم يتم التعرف على اختيار صحيح. أعد المحاولة أو عيّن النطاق من Supabase.");
+            return;
+        }
+
+        const payload = selectedIndexes.map((index) => ({
+            team_id: getCurrentTeamId(),
+            user_id: userId,
+            entity_id: entities[index - 1].id,
+            created_by: authState.user ? authState.user.id : null
+        }));
+
+        const { error } = await supabaseSyncState.client
+            .from("minister_access_scope")
+            .upsert(payload, { onConflict: "team_id,user_id,entity_id" });
+
+        if (error) {
+            const message = String(error.message || "").toLowerCase();
+            if (message.includes("minister_access_scope".toLowerCase()) && message.includes("does not exist")) {
+                alert("تمت إضافة الوزير، لكن جداول لوحة الوزير غير مفعّلة بعد. شغّل migrations 009/010/011/012 ثم أعد تعيين النطاق.");
+                return;
+            }
+            alert("تمت إضافة الوزير لكن فشل تعيين النطاق: " + error.message);
+            return;
+        }
+
+        const selectedNames = selectedIndexes.map((index) => entities[index - 1].name).join("، ");
+        alert(`تمت إضافة الوزير وربط صلاحياته بالجهة: ${selectedNames}`);
+    },
+
+    // ─── Deterministic Minister Invite Modal ──────────────
+    openMinisterInviteModal: () => {
+        const modal = document.getElementById("invite-minister-modal");
+        if (!modal) return;
+
+        // Clear form
+        document.getElementById("im-email").value = "";
+        const statusMsg = document.getElementById("im-status-msg");
+        statusMsg.style.display = "none";
+        document.getElementById("im-submit-btn").disabled = false;
+
+        // Populate entity dropdown from current store
+        const entitySelect = document.getElementById("im-entity");
+        const entities = Array.isArray(store.entities) ? store.entities : [];
+        entitySelect.innerHTML = '<option value="">— اختر الوزارة —</option>';
+        entities.forEach((entity) => {
+            const opt = document.createElement("option");
+            opt.value = entity.id;
+            opt.textContent = entity.name;
+            entitySelect.appendChild(opt);
+        });
+
+        modal.classList.add("active");
+    },
+
+    submitMinisterInvite: async () => {
+        const email = document.getElementById("im-email").value.trim();
+        const entityId = document.getElementById("im-entity").value;
+        const submitBtn = document.getElementById("im-submit-btn");
+
+        // Validate
+        if (!email) {
+            app._showInviteStatus("يرجى إدخال البريد الإلكتروني", "error");
+            return;
+        }
+        if (!entityId) {
+            app._showInviteStatus("يرجى اختيار الوزارة / الجهة", "error");
+            return;
+        }
+
+        if (!supabaseSyncState.client) {
+            app._showInviteStatus("الاتصال مع Supabase غير متاح", "error");
+            return;
+        }
+
+        submitBtn.disabled = true;
+        app._showInviteStatus("جاري الإضافة وربط الصلاحيات...", "loading");
+
+        try {
+            // Step 1: Add as minister_viewer
+            const { data, error } = await supabaseSyncState.client.rpc("add_team_member_by_email", {
+                member_email: email,
+                member_role: "minister_viewer"
+            });
+
+            if (error) {
+                app._showInviteStatus("فشلت الدعوة: " + error.message, "error");
+                submitBtn.disabled = false;
+                return;
+            }
+
+            if (!data?.ok) {
+                const reasonMap = {
+                    "user_not_found": "المستخدم غير موجود. يجب أن يسجل دخول أولاً عبر البريد الإلكتروني.",
+                    "not_allowed": "ليس لديك صلاحية لدعوة أعضاء.",
+                    "no_current_team": "لا يوجد فريق نشط.",
+                    "invalid_role": "دور غير صالح."
+                };
+                app._showInviteStatus(reasonMap[data?.reason] || ("لم تتم الإضافة: " + (data?.reason || "سبب غير معروف")), "error");
+                submitBtn.disabled = false;
+                return;
+            }
+
+            const userId = data.user_id;
+
+            // Step 2: Create scope entry — tie this minister to exactly this entity
+            const { error: scopeError } = await supabaseSyncState.client
+                .from("minister_access_scope")
+                .upsert([{
+                    team_id: getCurrentTeamId(),
+                    user_id: userId,
+                    entity_id: entityId,
+                    created_by: authState.user ? authState.user.id : null
+                }], { onConflict: "team_id,user_id,entity_id" });
+
+            if (scopeError) {
+                const msg = String(scopeError.message || "").toLowerCase();
+                if (msg.includes("minister_access_scope") && msg.includes("does not exist")) {
+                    app._showInviteStatus("تمت إضافة الوزير لكن جداول لوحة الوزير غير مفعّلة بعد. شغّل migrations 009/010/011/012.", "error");
+                } else {
+                    app._showInviteStatus("تمت إضافة الوزير لكن فشل ربط الصلاحية: " + scopeError.message, "error");
+                }
+                submitBtn.disabled = false;
+                return;
+            }
+
+            // Step 3: Success
+            const entityName = (store.entities.find((e) => e.id === entityId) || {}).name || entityId;
+            app._showInviteStatus(
+                `تم بنجاح! تمت دعوة <strong>${escapeHtml(email)}</strong> كوزير مع صلاحية الاطلاع على: <strong>${escapeHtml(entityName)}</strong><br>` +
+                `<span style="opacity:0.7;">عند دخوله من /minister/ سيرى فقط هذه الجهة.</span>`,
+                "success"
+            );
+
+            // Audit
+            queueAuditEvent("minister_invite", userId, "invite_minister", {
+                email,
+                entity_id: entityId,
+                entity_name: entityName
+            });
+
+        } catch (e) {
+            console.error("Minister invite failed:", e);
+            app._showInviteStatus("حدث خطأ غير متوقع: " + e.message, "error");
+            submitBtn.disabled = false;
+        }
+    },
+
+    _showInviteStatus: (msg, type) => {
+        const el = document.getElementById("im-status-msg");
+        if (!el) return;
+        el.style.display = "block";
+        el.innerHTML = msg;
+
+        // Reset
+        el.style.background = "";
+        el.style.color = "";
+        el.style.borderRight = "";
+
+        if (type === "error") {
+            el.style.background = "#fee2e2";
+            el.style.color = "#991b1b";
+            el.style.borderRight = "3px solid #dc2626";
+        } else if (type === "success") {
+            el.style.background = "#ecfdf5";
+            el.style.color = "#065f46";
+            el.style.borderRight = "3px solid #10b981";
+        } else if (type === "loading") {
+            el.style.background = "#eff6ff";
+            el.style.color = "#1e40af";
+            el.style.borderRight = "3px solid #2563eb";
+        }
     },
 
     openNotifications: () => {
@@ -3387,14 +4205,16 @@ const app = {
         if (type === "entity") {
             currentFilter.entityId = value;
             currentFilter.partnerId = null;
-        }
-
-        if (type === "partner") {
+            currentFilter.sectorKey = null;
+        } else if (type === "partner") {
             currentFilter.partnerId = value;
             currentFilter.entityId = null;
+            currentFilter.sectorKey = null;
+        } else if (type === "sector") {
+            // Toggle: clicking the same sector again clears the filter
+            currentFilter.sectorKey = currentFilter.sectorKey === value ? null : value;
         }
 
-        currentFilter.sectorKey = null;
         currentView = "all-tasks";
         setActiveViewButton("all-tasks");
         renderAll();
@@ -3417,6 +4237,9 @@ const app = {
         currentFilter.partnerId = null;
         currentFilter.sectorKey = null;
         renderAll();
+        // Scroll main content area to top so the dossier is visible
+        const mainContent = document.querySelector(".main-content");
+        if (mainContent) mainContent.scrollTo({ top: 0, behavior: "smooth" });
     },
 
     focusPartnerSector: (partnerId, sectorKey) => {
@@ -3548,6 +4371,12 @@ const app = {
             // Edit
             document.getElementById("modal-title").innerText = "تفاصيل العنصر";
             document.getElementById("btn-delete-task").style.display = "block";
+            // Show publish button for owner/admin with Supabase connection OR if in Local Mode
+            const publishBtn = document.getElementById("btn-publish-minister");
+            if (publishBtn) {
+                const canPublish = (typeof canInviteMembers === 'function' ? canInviteMembers() : false);
+                publishBtn.style.display = (canPublish && supabaseSyncState.enabled) || app.isLocalMode() ? "" : "none";
+            }
             const task = store.tasks.find((item) => item.id === taskId);
 
             document.getElementById("task-id").value = task.id;
@@ -3571,6 +4400,8 @@ const app = {
             // New
             document.getElementById("modal-title").innerText = "إضافة عنصر جديد";
             document.getElementById("btn-delete-task").style.display = "none";
+            const publishBtnNew = document.getElementById("btn-publish-minister");
+            if (publishBtnNew) publishBtnNew.style.display = "none";
             document.getElementById("task-id").value = "";
             document.getElementById("task-status").value = "Now";
             document.getElementById("task-tags").value = "";
@@ -3938,7 +4769,7 @@ const app = {
             { type: "action", icon: "ph-plus-circle", label: "مهمة جديدة", desc: "إنشاء مهمة جديدة", action: () => { app.openTaskModal(); } },
             { type: "action", icon: "ph-file-arrow-down", label: "تصدير سياق MD", desc: "تصدير حزمة سياق", action: () => { app.openExportModal(); } },
             { type: "action", icon: "ph-file-arrow-up", label: "تصدير JSON", desc: "نسخة احتياطية", action: () => { app.exportData(); } },
-            { type: "action", icon: "ph-moon", label: "تبديل المظهر", desc: "فاتح / داكن", action: () => { app.toggleTheme(); } },
+            { type: "action", icon: "ph-sun-dim", label: "تبديل الوضع", desc: "نهاري / ليلي", action: () => { app.toggleTheme(); } },
             { type: "action", icon: "ph-file-xls", label: "تصدير Excel — مهام", desc: "تصدير جميع المهام كجدول", action: () => { app.exportExcel(); } },
             { type: "action", icon: "ph-address-book", label: "تصدير Excel — جهات اتصال", desc: "تصدير جهات الاتصال كجدول", action: () => { app.exportContactsExcel(); } },
             { type: "action", icon: "ph-keyboard", label: "اختصارات لوحة المفاتيح", desc: "عرض الاختصارات", action: () => { document.getElementById("shortcuts-modal").classList.add("active"); } },
@@ -4120,27 +4951,57 @@ const app = {
     },
 
     // Simple Modals (Entities / Partners)
-    openEntityModal: () => {
+    closeSimpleModal: () => {
+        document.getElementById("simple-modal").classList.remove("active");
         resetSimpleModalDefaults();
-        document.getElementById("simple-modal").classList.add("active");
-        document.getElementById("simple-modal-title").innerText = "إضافة وزارة / جهة جديدة";
-        document.getElementById("simple-modal-type").value = "entity";
-        document.getElementById("simple-modal-name").value = "";
-        document.getElementById("simple-modal-tags").value = "";
     },
 
-    openPartnerModal: () => {
+    openEntityModal: (entityId = null) => {
         resetSimpleModalDefaults();
+        const modal = document.getElementById("simple-modal");
+        const entity = entityId ? store.entities.find((item) => item.id === entityId) : null;
+        const footer = modal.querySelector(".modal-footer");
+
         document.getElementById("simple-modal").classList.add("active");
-        document.getElementById("simple-modal-title").innerText = "إضافة شريك / شركة جديدة";
+        document.getElementById("simple-modal-title").innerText = entity ? "تعديل الجهة / الوزارة" : "إضافة وزارة / جهة جديدة";
+        document.getElementById("simple-modal-type").value = "entity";
+        document.getElementById("simple-modal-edit-id").value = entity ? entity.id : "";
+        document.getElementById("simple-modal-name").value = entity ? entity.name : "";
+        document.getElementById("simple-modal-tags").value = entity ? (entity.tags || []).join(", ") : "";
+
+        footer.innerHTML = `
+            ${entity ? `<button class="btn danger" onclick="app.deleteEntity('${entity.id}')">حذف</button>` : ""}
+            <div class="spacer"></div>
+            <button class="btn secondary" onclick="app.closeSimpleModal()">إلغاء</button>
+            <button class="btn primary" onclick="app.saveSimpleModal()">حفظ</button>
+        `;
+    },
+
+    openPartnerModal: (partnerId = null) => {
+        resetSimpleModalDefaults();
+        const modal = document.getElementById("simple-modal");
+        const partner = partnerId ? store.partners.find((item) => item.id === partnerId) : null;
+        const footer = modal.querySelector(".modal-footer");
+
+        document.getElementById("simple-modal").classList.add("active");
+        document.getElementById("simple-modal-title").innerText = partner ? "تعديل الشريك / الشركة" : "إضافة شريك / شركة جديدة";
         document.getElementById("simple-modal-type").value = "partner";
-        document.getElementById("simple-modal-name").value = "";
-        document.getElementById("simple-modal-tags").value = "";
+        document.getElementById("simple-modal-edit-id").value = partner ? partner.id : "";
+        document.getElementById("simple-modal-name").value = partner ? partner.name : "";
+        document.getElementById("simple-modal-tags").value = partner ? (partner.tags || []).join(", ") : "";
+
+        footer.innerHTML = `
+            ${partner ? `<button class="btn danger" onclick="app.deletePartner('${partner.id}')">حذف</button>` : ""}
+            <div class="spacer"></div>
+            <button class="btn secondary" onclick="app.closeSimpleModal()">إلغاء</button>
+            <button class="btn primary" onclick="app.saveSimpleModal()">حفظ</button>
+        `;
     },
 
     saveSimpleModal: () => {
         const value = document.getElementById("simple-modal-name").value.trim();
         const type = document.getElementById("simple-modal-type").value;
+        const editId = document.getElementById("simple-modal-edit-id").value.trim();
         const tagsRaw = document.getElementById("simple-modal-tags").value;
         const tags = tagsRaw
             .split(",")
@@ -4150,17 +5011,131 @@ const app = {
         if (!value) return;
 
         if (type === "entity") {
-            const entity = { id: generateId("ent"), name: value, tags };
-            store.entities.push(entity);
-            queueAuditEvent("entity", entity.id, "create", { name: value });
+            if (editId) {
+                const idx = store.entities.findIndex((item) => item.id === editId);
+                if (idx > -1) {
+                    store.entities[idx] = {
+                        ...store.entities[idx],
+                        name: value,
+                        tags,
+                        updatedAt: new Date().toISOString()
+                    };
+                    queueAuditEvent("entity", editId, "update", { name: value });
+                }
+            } else {
+                const entity = { id: generateId("ent"), name: value, tags };
+                store.entities.push(entity);
+                queueAuditEvent("entity", entity.id, "create", { name: value });
+            }
         } else {
-            const partner = { id: generateId("prt"), name: value, tags };
-            store.partners.push(partner);
-            queueAuditEvent("partner", partner.id, "create", { name: value });
+            if (editId) {
+                const idx = store.partners.findIndex((item) => item.id === editId);
+                if (idx > -1) {
+                    store.partners[idx] = {
+                        ...store.partners[idx],
+                        name: value,
+                        tags,
+                        updatedAt: new Date().toISOString()
+                    };
+                    queueAuditEvent("partner", editId, "update", { name: value });
+                }
+            } else {
+                const partner = { id: generateId("prt"), name: value, tags };
+                store.partners.push(partner);
+                queueAuditEvent("partner", partner.id, "create", { name: value });
+            }
             getSectorKeysFromTags(tags, { includeGeneral: false, register: true });
         }
 
-        document.getElementById("simple-modal").classList.remove("active");
+        document.getElementById("simple-modal-edit-id").value = "";
+        app.closeSimpleModal();
+        saveData();
+    },
+
+    deleteEntity: (entityId) => {
+        const entity = store.entities.find((item) => item.id === entityId);
+        if (!entity) return;
+
+        const linkedTasks = store.tasks.filter((task) => task.entityId === entityId);
+        const linkedContacts = (store.contacts || []).filter((contact) => contact.entityId === entityId);
+        const warning = linkedTasks.length > 0 || linkedContacts.length > 0
+            ? `\n\nهذه الجهة مرتبطة بـ ${linkedTasks.length} مهمة و ${linkedContacts.length} جهة اتصال. سيتم فك الربط تلقائياً.`
+            : "";
+
+        if (!confirm(`تأكيد حذف الجهة "${entity.name}"؟${warning}`)) return;
+
+        const nowIso = new Date().toISOString();
+        linkedTasks.forEach((task) => {
+            task.entityId = "";
+            task.updatedAt = nowIso;
+        });
+        linkedContacts.forEach((contact) => {
+            contact.entityId = "";
+            contact.updatedAt = nowIso;
+        });
+
+        store.entities = store.entities.filter((item) => item.id !== entityId);
+        queueSoftDelete("entities", entityId);
+        queueAuditEvent("entity", entityId, "delete", {
+            name: entity.name || "",
+            detachedTasks: linkedTasks.length,
+            detachedContacts: linkedContacts.length
+        });
+
+        if (currentFilter.entityId === entityId) {
+            currentFilter.entityId = null;
+        }
+
+        app.closeSimpleModal();
+        saveData();
+    },
+
+    deletePartner: (partnerId) => {
+        const partner = store.partners.find((item) => item.id === partnerId);
+        if (!partner) return;
+
+        const directTasks = store.tasks.filter((task) => task.partnerId === partnerId);
+        const linkedAssignments = store.assignments.filter((assignment) => assignment.partnerId === partnerId);
+        const impactedTaskIds = Array.from(new Set([
+            ...directTasks.map((task) => task.id),
+            ...linkedAssignments.map((assignment) => assignment.taskId)
+        ]));
+        const warning = impactedTaskIds.length > 0
+            ? `\n\nهذا الشريك مرتبط بـ ${impactedTaskIds.length} مهمة و ${linkedAssignments.length} إسناد. سيتم فك الربط تلقائياً.`
+            : "";
+
+        if (!confirm(`تأكيد حذف الشريك "${partner.name}"؟${warning}`)) return;
+
+        const nowIso = new Date().toISOString();
+        directTasks.forEach((task) => {
+            task.partnerId = "";
+            task.updatedAt = nowIso;
+        });
+
+        linkedAssignments.forEach((assignment) => {
+            queueSoftDelete("assignments", assignment.id);
+        });
+        store.assignments = store.assignments.filter((assignment) => assignment.partnerId !== partnerId);
+
+        impactedTaskIds.forEach((taskId) => {
+            syncTaskPrimaryPartnerField(taskId);
+            const task = store.tasks.find((item) => item.id === taskId);
+            if (task) task.updatedAt = nowIso;
+        });
+
+        store.partners = store.partners.filter((item) => item.id !== partnerId);
+        queueSoftDelete("partners", partnerId);
+        queueAuditEvent("partner", partnerId, "delete", {
+            name: partner.name || "",
+            impactedTasks: impactedTaskIds.length,
+            removedAssignments: linkedAssignments.length
+        });
+
+        if (currentFilter.partnerId === partnerId) {
+            currentFilter.partnerId = null;
+        }
+
+        app.closeSimpleModal();
         saveData();
     },
 
@@ -4496,7 +5471,11 @@ const app = {
     openExportModal: () => {
         const modal = document.getElementById("export-modal");
         const entitySelect = document.getElementById("export-entity-select");
+        const profileSelect = document.getElementById("export-profile");
         entitySelect.innerHTML = store.entities.map((e) => `<option value="${e.id}">${escapeHtml(e.name)}</option>`).join("");
+        if (profileSelect) {
+            profileSelect.value = normalizeExportProfile(store.settings?.exportProfile || "internal");
+        }
         // Pre-select current filtered entity
         if (currentFilter.entityId) {
             document.getElementById("export-scope").value = "entity";
@@ -4513,6 +5492,9 @@ const app = {
         };
         document.getElementById("export-depth").onchange = () => app.updateExportPreview();
         document.getElementById("export-entity-select").onchange = () => app.updateExportPreview();
+        if (profileSelect) {
+            profileSelect.onchange = () => app.updateExportPreview();
+        }
         app.updateExportPreview();
         modal.classList.add("active");
     },
@@ -4520,26 +5502,43 @@ const app = {
     updateExportPreview: () => {
         const scope = document.getElementById("export-scope").value;
         const depth = document.getElementById("export-depth").value;
-        const stats = app.getExportStats(scope);
+        const profile = normalizeExportProfile(document.getElementById("export-profile")?.value || "internal");
+        const stats = app.getExportStats(scope, profile);
+        const profileMeta = getExportProfileMeta(profile);
         const container = document.getElementById("export-preview-stats");
         const lastExport = store.settings.lastExportTimestamp;
         const lastStr = lastExport ? new Date(lastExport).toLocaleDateString("ar-SA") + " " + new Date(lastExport).toLocaleTimeString("ar-SA") : "لم يتم التصدير من قبل";
         container.innerHTML = `
+            <div class="export-stat-row"><span>ملف التصدير:</span> <strong>${profileMeta.label}</strong></div>
             <div class="export-stat-row"><span>الجهات:</span> <strong>${stats.entities}</strong></div>
             <div class="export-stat-row"><span>المهام:</span> <strong>${stats.tasks}</strong></div>
+            <div class="export-stat-row"><span>منشور للوزير:</span> <strong>${stats.ministerPublished}</strong></div>
+            <div class="export-stat-row"><span>مهام حرجة:</span> <strong>${stats.urgentTasks}</strong></div>
+            <div class="export-stat-row"><span>منشور متأخر:</span> <strong>${stats.stalePublished}</strong></div>
             <div class="export-stat-row"><span>الشركاء:</span> <strong>${stats.partners}</strong></div>
             <div class="export-stat-row"><span>جهات الاتصال:</span> <strong>${stats.contacts}</strong></div>
-            <div class="export-stat-row"><span>العمق:</span> <strong>${{briefing: "ملخص", working: "متوسط", full: "كامل"}[depth]}</strong></div>
+            <div class="export-stat-row"><span>العمق:</span> <strong>${{ briefing: "ملخص", working: "متوسط", full: "كامل" }[depth]}</strong></div>
             <div class="export-stat-row" style="color:var(--text-muted);font-size:0.8rem"><span>آخر تصدير:</span> ${lastStr}</div>
         `;
     },
 
-    getExportStats: (scope) => {
+    getExportStats: (scope, profile = "internal") => {
         const entityId = document.getElementById("export-entity-select")?.value;
-        const scoped = getScopedExportData(scope, entityId);
+        const scoped = getProfiledExportData(scope, entityId, profile);
+        const urgentTasks = scoped.tasks.filter((task) => {
+            const urgency = getTaskUrgencyMeta(task);
+            return urgency?.level === "overdue" || urgency?.level === "urgent";
+        }).length;
+        const stalePublished = scoped.tasks.filter((task) => {
+            const sync = getMinisterPublishSyncMeta(task);
+            return !!sync?.stale;
+        }).length;
         return {
             entities: scoped.entities.length,
             tasks: scoped.tasks.length,
+            ministerPublished: scoped.tasks.filter((task) => task.publishedToMinister).length,
+            urgentTasks,
+            stalePublished,
             partners: scoped.partners.length,
             contacts: scoped.contacts.length
         };
@@ -4549,17 +5548,18 @@ const app = {
         const scope = document.getElementById("export-scope").value;
         const depth = document.getElementById("export-depth").value;
         const entityId = document.getElementById("export-entity-select")?.value;
+        const profile = normalizeExportProfile(document.getElementById("export-profile")?.value || "internal");
 
         if (scope === "entity" && !entityId) {
             alert("يرجى اختيار جهة قبل التصدير بنطاق (جهة محددة).");
             return;
         }
 
-        const md = app.buildContextPack(scope, depth, entityId);
+        const md = app.buildContextPack(scope, depth, entityId, profile);
 
         const today = new Date().toISOString().split("T")[0];
         const scopeLabel = { all: "all", entity: entityId ? getEntityName(entityId).replace(/\s/g, "-") : "entity", active: "active", diff: "changes" }[scope] || "export";
-        const filename = `context-${scopeLabel}-${depth}-${today}.md`;
+        const filename = `context-${scopeLabel}-${profile}-${depth}-${today}.md`;
 
         const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
         const url = URL.createObjectURL(blob);
@@ -4573,15 +5573,18 @@ const app = {
 
         // Update lastExportTimestamp
         store.settings.lastExportTimestamp = new Date().toISOString();
+        store.settings.exportProfile = profile;
         saveData();
 
         document.getElementById("export-modal").classList.remove("active");
     },
 
-    buildContextPack: (scope, depth, entityId) => {
+    buildContextPack: (scope, depth, entityId, profile = "internal") => {
         const lines = [];
         const today = new Date().toISOString().split("T")[0];
-        const scoped = getScopedExportData(scope, entityId);
+        const scoped = getProfiledExportData(scope, entityId, profile);
+        const profileMeta = getExportProfileMeta(profile);
+        const isMinisterSafe = scoped.redacted === true;
         const {
             tasks,
             entities,
@@ -4597,6 +5600,7 @@ const app = {
         lines.push("---");
         lines.push("export_type: " + toYamlString(scope));
         lines.push("depth: " + toYamlString(depth));
+        lines.push("export_profile: " + toYamlString(profileMeta.id));
         lines.push("date: " + toYamlString(today));
         if (scope === "entity" && entityId) lines.push("entity: " + toYamlString(getEntityName(entityId) || entityId));
         if (scope === "diff" && lastExport) lines.push("changes_since: " + toYamlString(lastExport.split("T")[0]));
@@ -4610,19 +5614,42 @@ const app = {
         // --- Auto-Summary (always included) ---
         const overdue = tasks.filter((t) => t.dueDate && t.dueDate < today && t.status !== "Done");
         const expiringSoon = tasks.filter((t) => t.category === "Agreement" && t.expiryDate && t.expiryDate >= today && t.expiryDate <= new Date(Date.now() + 30 * 86400000).toISOString().split("T")[0]);
+        const publishedToMinister = tasks.filter((task) => task.publishedToMinister);
+        const stalePublished = publishedToMinister.filter((task) => {
+            const sync = getMinisterPublishSyncMeta(task, today);
+            return !!sync?.stale;
+        });
+        const ministerRiskItems = publishedToMinister.filter((task) => {
+            const urgency = getTaskUrgencyMeta(task, today);
+            const staleSync = getMinisterPublishSyncMeta(task, today);
+            return (
+                urgency?.level === "overdue" ||
+                urgency?.level === "urgent" ||
+                urgency?.level === "soon" ||
+                staleSync?.stale
+            );
+        });
         const byStatus = {};
         tasks.forEach((t) => { byStatus[t.status] = (byStatus[t.status] || 0) + 1; });
         const statusLine = Object.entries(byStatus).map(([s, c]) => s + ": " + c).join(" | ");
 
         lines.push("# " + (scope === "diff" ? "Changes Since Last Export" : "Project Context Pack"));
         lines.push("");
+        if (isMinisterSafe) {
+            lines.push("> Redacted profile: internal contacts, private notes, and non-published work are excluded.");
+            lines.push("");
+        }
         lines.push("## Executive Summary");
         lines.push("");
         lines.push("| Metric | Value |");
         lines.push("|--------|-------|");
+        lines.push("| Export Profile | " + profileMeta.label + " |");
         lines.push("| Entities | " + entities.length + " |");
         lines.push("| Tasks | " + tasks.length + " (" + statusLine + ") |");
         lines.push("| Overdue | " + overdue.length + (overdue.length > 0 ? " ⚠" : "") + " |");
+        lines.push("| Published To Minister | " + publishedToMinister.length + " |");
+        lines.push("| Published Sync Stale | " + stalePublished.length + (stalePublished.length > 0 ? " ⚠" : "") + " |");
+        lines.push("| Minister Items At Risk | " + ministerRiskItems.length + (ministerRiskItems.length > 0 ? " ⚠" : "") + " |");
         lines.push("| Agreements Expiring <30d | " + expiringSoon.length + " |");
         lines.push("| Partners | " + partners.length + " |");
         lines.push("| Contacts | " + contacts.length + " |");
@@ -4637,6 +5664,37 @@ const app = {
         if (expiringSoon.length > 0) {
             lines.push("**Expiring Agreements:**");
             expiringSoon.forEach((t) => lines.push("- " + t.title + " (expires: " + t.expiryDate + ")"));
+            lines.push("");
+        }
+
+        if (publishedToMinister.length > 0) {
+            lines.push("## Minister Dashboard Snapshot");
+            lines.push("");
+            lines.push("- Published Projects: " + publishedToMinister.length);
+            lines.push("- Stale Publish Sync: " + stalePublished.length);
+            lines.push("- At-Risk Published Projects: " + ministerRiskItems.length);
+            lines.push("");
+            publishedToMinister
+                .map((task) => {
+                    const urgency = getTaskUrgencyMeta(task, today);
+                    const status = getCategoryStatusMeta(task);
+                    const sync = getMinisterPublishSyncMeta(task, today);
+                    return { task, urgency, status, sync };
+                })
+                .sort((a, b) => {
+                    const rank = { overdue: 0, urgent: 1, soon: 2 };
+                    const aRank = a.urgency ? (rank[a.urgency.level] ?? 99) : 99;
+                    const bRank = b.urgency ? (rank[b.urgency.level] ?? 99) : 99;
+                    return aRank - bRank;
+                })
+                .slice(0, 8)
+                .forEach(({ task, urgency, status, sync }) => {
+                    let line = "- " + task.title + " — " + status.label;
+                    if (task.dueDate) line += " | due: " + task.dueDate;
+                    if (urgency) line += " | " + urgency.label;
+                    if (sync?.stale) line += " | publish sync stale";
+                    lines.push(line);
+                });
             lines.push("");
         }
 
@@ -4668,7 +5726,7 @@ const app = {
             lines.push("");
 
             // Contacts
-            if (entityContacts.length > 0) {
+            if (!isMinisterSafe && entityContacts.length > 0) {
                 lines.push("**Contacts:**");
                 entityContacts.forEach((c) => {
                     let contactLine = "- " + c.name;
@@ -4682,7 +5740,7 @@ const app = {
             }
 
             // Entity notes (working: latest only; full: all)
-            if (entity.notesEntries && entity.notesEntries.length > 0) {
+            if (!isMinisterSafe && entity.notesEntries && entity.notesEntries.length > 0) {
                 const notesToShow = depth === "full" ? entity.notesEntries : entity.notesEntries.slice(-2);
                 notesToShow.forEach((note) => { lines.push(note.content); lines.push(""); });
             }
@@ -4691,14 +5749,19 @@ const app = {
                 lines.push("#### Tasks (" + entityTasks.length + ")");
                 lines.push("");
                 entityTasks.forEach((task) => {
+                    const taskStatusMeta = getCategoryStatusMeta(task);
+                    const taskChecklistMeta = getChecklistProgress(task);
                     lines.push("##### " + task.title);
-                    lines.push("- **Status**: " + task.status + " | **Category**: " + task.category);
+                    lines.push("- **Status**: " + taskStatusMeta.label + " | **Category**: " + task.category);
                     if (task.dueDate) lines.push("- **Due**: " + task.dueDate);
                     if (task.expiryDate) lines.push("- **Expiry**: " + task.expiryDate);
-                    if (task.owner) lines.push("- **Owner**: " + task.owner);
+                    if (!isMinisterSafe && task.owner) lines.push("- **Owner**: " + task.owner);
+                    if (isMinisterSafe && taskChecklistMeta.total > 0) {
+                        lines.push(`- **Execution Progress**: ${taskChecklistMeta.done}/${taskChecklistMeta.total} (${taskChecklistMeta.percent}%)`);
+                    }
 
                     // Task contacts
-                    if (task.contactIds && task.contactIds.length > 0) {
+                    if (!isMinisterSafe && task.contactIds && task.contactIds.length > 0) {
                         const taskContacts = task.contactIds.map((cid) => contactsById.get(cid)).filter(Boolean);
                         if (taskContacts.length > 0) {
                             lines.push("- **Contacts**: " + taskContacts.map((c) => c.name + (c.role ? " (" + c.role + ")" : "")).join(", "));
@@ -4708,7 +5771,7 @@ const app = {
                     const taskPartners = getTaskPartnerNames(task);
                     if (taskPartners.length) lines.push("- **Partners**: " + taskPartners.join(", "));
 
-                    if (depth === "full" && task.checklist && task.checklist.length > 0) {
+                    if (!isMinisterSafe && depth === "full" && task.checklist && task.checklist.length > 0) {
                         lines.push("- **Checklist**:");
                         task.checklist.forEach((item) => {
                             lines.push("  - [" + (item.done ? "x" : " ") + "] " + item.text);
@@ -4716,7 +5779,7 @@ const app = {
                     }
 
                     // Notes: working=latest note only, full=all notes
-                    if (task.notesEntries && task.notesEntries.length > 0) {
+                    if (!isMinisterSafe && task.notesEntries && task.notesEntries.length > 0) {
                         const notesToShow = depth === "full" ? task.notesEntries : task.notesEntries.slice(-1);
                         lines.push("");
                         lines.push("**Notes:**");
@@ -4736,9 +5799,11 @@ const app = {
             partners.forEach((partner) => {
                 lines.push("### " + partner.name);
                 if (partner.tags && partner.tags.length) lines.push("- **Capabilities**: " + partner.tags.join(", "));
-                const flags = partner.qualificationFlags || {};
-                lines.push("- **NDA**: " + (flags.ndaSigned ? "Yes" : "No") + " | **Evaluated**: " + (flags.evaluated ? "Yes" : "No") + " | **Approved**: " + (flags.approved ? "Yes" : "No"));
-                if (depth === "full" && partner.notesEntries && partner.notesEntries.length > 0) {
+                if (!isMinisterSafe) {
+                    const flags = partner.qualificationFlags || {};
+                    lines.push("- **NDA**: " + (flags.ndaSigned ? "Yes" : "No") + " | **Evaluated**: " + (flags.evaluated ? "Yes" : "No") + " | **Approved**: " + (flags.approved ? "Yes" : "No"));
+                }
+                if (!isMinisterSafe && depth === "full" && partner.notesEntries && partner.notesEntries.length > 0) {
                     partner.notesEntries.forEach((note) => { lines.push(""); lines.push(note.content); });
                 }
                 lines.push("");
@@ -4746,7 +5811,7 @@ const app = {
         }
 
         // Knowledge Base
-        if (includeKB && depth === "full" && knowledgeBase.length > 0) {
+        if (!isMinisterSafe && includeKB && depth === "full" && knowledgeBase.length > 0) {
             lines.push("## Knowledge Base");
             lines.push("");
             knowledgeBase.forEach((entry) => {
@@ -4761,7 +5826,7 @@ const app = {
         }
 
         // Unlinked tasks
-        const unlinked = tasks.filter((t) => !t.entityId);
+        const unlinked = isMinisterSafe ? [] : tasks.filter((t) => !t.entityId);
         if (unlinked.length > 0) {
             lines.push("## Unlinked Tasks");
             lines.push("");
@@ -4901,7 +5966,8 @@ const app = {
 
     // Import/Export ToggleTheme
     toggleTheme: () => {
-        store.theme = store.theme === "dark" ? "light" : "dark";
+        const nextTheme = store.theme === "dark" ? "light" : "dark";
+        applyTheme(nextTheme);
         saveData();
     },
 
@@ -5091,6 +6157,570 @@ const app = {
         };
 
         reader.readAsText(file);
+    },
+
+    // ─── Minister Publish Workflow ─────────────────────────
+    // Status mapping from internal → minister dashboard
+    _ministerStatusMap: {
+        "Now": "On Track",
+        "Review": "At Risk",
+        "Waiting": "At Risk",
+        "On Hold": "Delayed",
+        "Done": "Completed"
+    },
+
+    openPublishMinisterModal: async () => {
+        if (!canInviteMembers()) {
+            alert("النشر للوزير متاح فقط لصلاحيات Owner/Admin.");
+            return;
+        }
+
+        const taskId = document.getElementById("task-id").value;
+        if (!taskId) return;
+        const task = store.tasks.find((t) => t.id === taskId);
+        if (!task) return;
+
+        // Pre-fill from task data
+        document.getElementById("pm-task-id").value = taskId;
+        document.getElementById("pm-project-id").value = ""; // Will be set if editing existing
+        document.getElementById("pm-existing-published-at").value = "";
+        document.getElementById("pm-title").value = task.title || "";
+        document.getElementById("pm-status").value = app._ministerStatusMap[task.status] || "On Track";
+
+        // Auto-fill progress from checklist (#3)
+        let progress = 0;
+        if (task.checklist && task.checklist.length > 0) {
+            const done = task.checklist.filter((c) => c.done).length;
+            progress = Math.round((done / task.checklist.length) * 100);
+        }
+        if (task.status === "Done") progress = 100;
+        document.getElementById("pm-progress").value = progress;
+
+        // Auto-fill achievement from latest note (#8)
+        const latestNote = (task.notesEntries || []).slice(-1)[0];
+        document.getElementById("pm-achievement").value = latestNote ? latestNote.content.substring(0, 200) : "";
+
+        // Auto-fill next step based on status (#8)
+        const statusMeta = getCategoryStatusMeta(task);
+        const nextStepHint = task.status === "Done"
+            ? "تم الانتهاء من المشروع"
+            : task.status === "Review"
+                ? "المشروع قيد المراجعة"
+                : "";
+        document.getElementById("pm-next-step").value = nextStepHint;
+
+        // Pre-fill milestone from checklist — first uncompleted item
+        const nextChecklistItem = (task.checklist || []).find((c) => !c.done);
+        document.getElementById("pm-milestone-name").value = nextChecklistItem ? nextChecklistItem.text : "";
+        document.getElementById("pm-milestone-date").value = task.dueDate || "";
+
+        document.getElementById("pm-decision-required").checked = false;
+        document.getElementById("pm-decision-fields").style.display = "none";
+        document.getElementById("pm-decision-title").value = "";
+        document.getElementById("pm-decision-due").value = "";
+        document.getElementById("pm-decision-impact").value = "";
+        document.getElementById("pm-confidence").value = "estimated";
+        document.getElementById("pm-validation-errors").style.display = "none";
+
+        // Reset stale warning and unpublish button
+        const staleWarning = document.getElementById("pm-stale-warning");
+        if (staleWarning) staleWarning.style.display = "none";
+        const unpublishBtn = document.getElementById("pm-unpublish-btn");
+        if (unpublishBtn) unpublishBtn.style.display = "none";
+
+        // Check if there is an existing published record for this task
+        await app._loadExistingMinisterProject(taskId);
+
+        // Show stale publish warning (#4)
+        app._showPublishStaleWarning(task);
+
+        document.getElementById("publish-minister-modal").classList.add("active");
+        app.updateMinisterPreview();
+    },
+
+    _showPublishStaleWarning: (task) => {
+        const staleWarning = document.getElementById("pm-stale-warning");
+        const unpublishBtn = document.getElementById("pm-unpublish-btn");
+        if (!staleWarning) return;
+
+        const existingPublishedAt = document.getElementById("pm-existing-published-at").value;
+        const existingId = document.getElementById("pm-project-id").value;
+
+        if (!existingId || !existingPublishedAt) {
+            staleWarning.style.display = "none";
+            if (unpublishBtn) unpublishBtn.style.display = "none";
+            return;
+        }
+
+        // Show unpublish button for existing records (#9)
+        if (unpublishBtn) unpublishBtn.style.display = "";
+
+        const publishedDate = new Date(existingPublishedAt);
+        const now = new Date();
+        const daysSincePublish = Math.floor((now - publishedDate) / 86400000);
+
+        const taskUpdatedAt = task.updatedAt ? new Date(task.updatedAt) : null;
+        const taskChangedSincePublish = taskUpdatedAt && taskUpdatedAt > publishedDate;
+
+        let warningHtml = "";
+        let warningLevel = "info"; // info, warning, danger
+
+        if (daysSincePublish > 14 || taskChangedSincePublish) {
+            warningLevel = daysSincePublish > 14 ? "danger" : "warning";
+        }
+
+        if (daysSincePublish === 0) {
+            warningHtml = `<i class="ph ph-check-circle"></i> تم النشر اليوم`;
+            warningLevel = "success";
+        } else {
+            warningHtml = `<i class="ph ph-clock"></i> آخر نشر: <strong>منذ ${daysSincePublish} يوم</strong>`;
+        }
+
+        if (taskChangedSincePublish) {
+            warningHtml += ` — <span style="color:var(--gold);"><i class="ph ph-warning"></i> تم تعديل المهمة بعد النشر</span>`;
+        }
+
+        const colorMap = {
+            success: { bg: "#ecfdf5", color: "#065f46", border: "#10b981" },
+            info: { bg: "#eff6ff", color: "#1e40af", border: "#3b82f6" },
+            warning: { bg: "#fffbeb", color: "#92400e", border: "#f59e0b" },
+            danger: { bg: "#fef2f2", color: "#991b1b", border: "#ef4444" }
+        };
+        const colors = colorMap[warningLevel];
+
+        staleWarning.style.display = "block";
+        staleWarning.style.background = colors.bg;
+        staleWarning.style.color = colors.color;
+        staleWarning.style.borderRight = `3px solid ${colors.border}`;
+        staleWarning.innerHTML = warningHtml;
+    },
+
+    _loadExistingMinisterProject: async (sourceTaskId) => {
+        if (!supabaseSyncState.client) return;
+        try {
+            const { data, error } = await supabaseSyncState.client
+                .from("minister_projects")
+                .select("*")
+                .eq("team_id", getCurrentTeamId())
+                .eq("source_task_id", sourceTaskId)
+                .is("deleted_at", null)
+                .order("updated_at", { ascending: false })
+                .limit(1)
+                .maybeSingle();
+
+            if (error) {
+                console.warn("Failed to load existing minister publish record.", error);
+                return;
+            }
+
+            if (data) {
+                document.getElementById("pm-project-id").value = data.id;
+                document.getElementById("pm-existing-published-at").value = data.published_at || "";
+                document.getElementById("pm-title").value = data.title || "";
+                document.getElementById("pm-status").value = data.dashboard_status || "On Track";
+                document.getElementById("pm-progress").value = data.progress_percent || 0;
+                document.getElementById("pm-achievement").value = data.achievement_summary || "";
+                document.getElementById("pm-next-step").value = data.next_step_summary || "";
+                document.getElementById("pm-milestone-name").value = data.next_milestone_name || "";
+                document.getElementById("pm-milestone-date").value = data.next_milestone_date || "";
+                document.getElementById("pm-confidence").value = data.confidence || "estimated";
+
+                if (data.decision_required) {
+                    document.getElementById("pm-decision-required").checked = true;
+                    document.getElementById("pm-decision-fields").style.display = "block";
+                    document.getElementById("pm-decision-title").value = data.decision_title || "";
+                    document.getElementById("pm-decision-due").value = data.decision_due_date || "";
+                    document.getElementById("pm-decision-impact").value = data.decision_impact || "";
+                }
+            }
+        } catch (e) {
+            // No existing record — that's fine
+        }
+    },
+
+    _validateMinisterPublish: (publishState = "draft") => {
+        const errors = [];
+        const title = document.getElementById("pm-title").value.trim();
+        const progress = parseInt(document.getElementById("pm-progress").value, 10);
+        const status = document.getElementById("pm-status").value;
+        const decisionRequired = document.getElementById("pm-decision-required").checked;
+        const taskId = document.getElementById("pm-task-id").value;
+        const task = store.tasks.find((t) => t.id === taskId);
+
+        if (!title) errors.push("عنوان المشروع مطلوب");
+        if (title.length > 200) errors.push("عنوان المشروع يجب أن لا يزيد عن 200 حرف");
+        if (isNaN(progress) || progress < 0 || progress > 100) errors.push("نسبة التقدم يجب أن تكون بين 0 و 100");
+        if (!status) errors.push("الحالة مطلوبة");
+        if (publishState === "published" && (!task || !task.entityId)) {
+            errors.push("لا يمكن النشر بدون ربط المهمة بجهة (Entity).");
+        }
+
+        if (decisionRequired) {
+            const decisionTitle = document.getElementById("pm-decision-title").value.trim();
+            if (!decisionTitle) errors.push("عنوان القرار مطلوب عند وجود قرار");
+            if (decisionTitle.length > 200) errors.push("عنوان القرار يجب أن لا يزيد عن 200 حرف");
+        }
+
+        const errEl = document.getElementById("pm-validation-errors");
+        if (errors.length > 0) {
+            errEl.innerHTML = errors.map((e) => "• " + e).join("<br>");
+            errEl.style.display = "block";
+            return false;
+        }
+        errEl.style.display = "none";
+        return true;
+    },
+
+    _buildMinisterProjectRecord: (publishState) => {
+        const taskId = document.getElementById("pm-task-id").value;
+        const existingId = document.getElementById("pm-project-id").value;
+        const existingPublishedAt = document.getElementById("pm-existing-published-at").value;
+        const decisionRequired = document.getElementById("pm-decision-required").checked;
+        const task = store.tasks.find((t) => t.id === taskId);
+
+        const record = {
+            team_id: getCurrentTeamId(),
+            entity_id: task ? task.entityId : null,
+            source_task_id: taskId,
+            title: document.getElementById("pm-title").value.trim(),
+            progress_percent: parseInt(document.getElementById("pm-progress").value, 10) || 0,
+            dashboard_status: document.getElementById("pm-status").value,
+            achievement_summary: document.getElementById("pm-achievement").value.trim() || null,
+            next_step_summary: document.getElementById("pm-next-step").value.trim() || null,
+            next_milestone_name: document.getElementById("pm-milestone-name").value.trim() || null,
+            next_milestone_date: document.getElementById("pm-milestone-date").value || null,
+            decision_required: decisionRequired,
+            decision_title: decisionRequired ? document.getElementById("pm-decision-title").value.trim() || null : null,
+            decision_due_date: decisionRequired ? document.getElementById("pm-decision-due").value || null : null,
+            decision_impact: decisionRequired ? document.getElementById("pm-decision-impact").value.trim() || null : null,
+            last_verified_at: new Date().toISOString(),
+            confidence: document.getElementById("pm-confidence").value,
+            publish_state: publishState,
+            updated_at: new Date().toISOString()
+        };
+
+        if (existingId) {
+            record.id = existingId;
+        }
+
+        if (publishState === "published") {
+            // Preserve the original first-publish timestamp when already published.
+            record.published_at = existingPublishedAt || new Date().toISOString();
+            record.published_by = authState.user ? authState.user.id : null;
+        }
+
+        return record;
+    },
+
+    saveMinisterDraft: async () => {
+        if (!app._validateMinisterPublish("draft")) return;
+        await app._upsertMinisterProject("draft");
+    },
+
+    publishToMinister: async () => {
+        if (!app._validateMinisterPublish("published")) return;
+        await app._upsertMinisterProject("published");
+    },
+
+    unpublishFromMinister: async () => {
+        if (!canInviteMembers()) {
+            alert("إلغاء النشر متاح فقط لصلاحيات Owner/Admin.");
+            return;
+        }
+
+        const projectId = document.getElementById("pm-project-id").value;
+        const taskId = document.getElementById("pm-task-id").value;
+        if (!projectId) {
+            alert("لا يوجد سجل منشور لإلغائه.");
+            return;
+        }
+
+        if (!confirm("هل تريد إلغاء نشر هذا المشروع؟ سيختفي من لوحة الوزير فوراً.")) return;
+
+        if (app.isLocalMode() && !supabaseSyncState.client) {
+            // Local mode
+            const task = store.tasks.find((t) => t.id === taskId);
+            if (task) {
+                task.publishedToMinister = false;
+                task.ministerPublishState = "";
+                task.ministerLastSyncedAt = "";
+                saveData();
+                renderAll();
+            }
+            document.getElementById("publish-minister-modal").classList.remove("active");
+            alert("تم إلغاء النشر بنجاح (وضع محلي).");
+            return;
+        }
+
+        try {
+            const { error } = await supabaseSyncState.client
+                .from("minister_projects")
+                .update({ deleted_at: new Date().toISOString(), publish_state: "unpublished" })
+                .eq("id", projectId)
+                .eq("team_id", getCurrentTeamId());
+
+            if (error) {
+                alert("فشل إلغاء النشر: " + error.message);
+                return;
+            }
+
+            // Update local state
+            const task = store.tasks.find((t) => t.id === taskId);
+            if (task) {
+                task.publishedToMinister = false;
+                task.ministerPublishState = "";
+                task.ministerLastSyncedAt = "";
+                saveData();
+                renderAll();
+            }
+
+            queueAuditEvent("minister_project", projectId, "unpublish", {
+                source_task_id: taskId
+            });
+
+            document.getElementById("publish-minister-modal").classList.remove("active");
+            alert("تم إلغاء النشر بنجاح. المشروع لم يعد يظهر للوزير.");
+        } catch (e) {
+            console.error("Unpublish error:", e);
+            alert("حدث خطأ أثناء إلغاء النشر.");
+        }
+    },
+
+    _upsertMinisterProject: async (publishState) => {
+        if (!canInviteMembers()) {
+            alert("النشر للوزير متاح فقط لصلاحيات Owner/Admin.");
+            return;
+        }
+
+        if (!supabaseSyncState.client && !app.isLocalMode()) {
+            alert("يجب الاتصال بـ Supabase أولاً أو استخدام الوضع المحلي");
+            return;
+        }
+
+        const record = app._buildMinisterProjectRecord(publishState);
+
+        if (app.isLocalMode() && !supabaseSyncState.client) {
+            // Local mode simulation
+            const sourceTaskId = record.source_task_id;
+            const task = store.tasks.find(t => t.id === sourceTaskId);
+            if (task) {
+                task.publishedToMinister = (publishState === "published");
+                task.ministerPublishState = publishState;
+                task.ministerLastSyncedAt = publishState === "published"
+                    ? (record.last_verified_at || record.updated_at || new Date().toISOString())
+                    : "";
+                saveData();
+                renderAll(); // Re-render to show badge
+            }
+            document.getElementById("publish-minister-modal").classList.remove("active");
+            alert(publishState === "published" ? "تم النشر بنجاح! (وضع محلي - تم الحفظ للعرض فقط)" : "تم حفظ المسودة بنجاح. (وضع محلي)");
+            return;
+        }
+
+        try {
+            let result;
+            if (record.id) {
+                // Update existing
+                result = await supabaseSyncState.client
+                    .from("minister_projects")
+                    .update(record)
+                    .eq("id", record.id)
+                    .eq("team_id", record.team_id);
+            } else {
+                // Insert or merge by (team_id, source_task_id) to avoid duplicate publish records.
+                result = await supabaseSyncState.client
+                    .from("minister_projects")
+                    .upsert(record, { onConflict: "team_id,source_task_id" })
+                    .select("id,published_at")
+                    .single();
+
+                if (
+                    result.error &&
+                    String(result.error.message || "")
+                        .toLowerCase()
+                        .includes("no unique or exclusion constraint")
+                ) {
+                    // Backward compatibility when the unique index is missing.
+                    result = await supabaseSyncState.client
+                        .from("minister_projects")
+                        .insert(record)
+                        .select("id,published_at")
+                        .single();
+                }
+
+                if (result.data) {
+                    document.getElementById("pm-project-id").value = result.data.id;
+                    document.getElementById("pm-existing-published-at").value = result.data.published_at || "";
+                }
+            }
+
+            if (result.error) {
+                console.error("Minister publish error:", result.error);
+                alert("حدث خطأ أثناء النشر: " + result.error.message);
+                return;
+            }
+
+            if (publishState === "published" && record.published_at) {
+                document.getElementById("pm-existing-published-at").value = record.published_at;
+            }
+
+            // Update local task published state
+            const sourceTaskId = record.source_task_id;
+            const task = store.tasks.find(t => t.id === sourceTaskId);
+            if (task) {
+                task.publishedToMinister = (publishState === "published");
+                task.ministerPublishState = publishState;
+                task.ministerLastSyncedAt = publishState === "published"
+                    ? (record.last_verified_at || record.updated_at || new Date().toISOString())
+                    : "";
+                saveData();
+                renderAll(); // Re-render to show badge
+            }
+
+            // Sync checklist items → minister_milestones (#5)
+            const projectId = document.getElementById("pm-project-id").value || (result.data && result.data.id);
+            if (publishState === "published" && projectId && task) {
+                await app._syncChecklistToMilestones(projectId, task);
+            }
+
+            // Audit
+            queueAuditEvent("minister_project", record.id || "new", publishState === "published" ? "publish" : "draft", {
+                title: record.title,
+                status: record.dashboard_status,
+                source_task_id: record.source_task_id
+            });
+
+            document.getElementById("publish-minister-modal").classList.remove("active");
+            alert(publishState === "published" ? "تم النشر بنجاح! البيانات ستظهر للوزير فوراً." : "تم حفظ المسودة بنجاح.");
+        } catch (e) {
+            console.error("Minister publish exception:", e);
+            alert("حدث خطأ غير متوقع");
+        }
+    },
+
+    _syncChecklistToMilestones: async (projectId, task) => {
+        if (!supabaseSyncState.client || !projectId) return;
+        const checklist = Array.isArray(task.checklist) ? task.checklist : [];
+        if (checklist.length === 0) return;
+
+        try {
+            const teamId = getCurrentTeamId();
+            const nowIso = new Date().toISOString();
+
+            // Build milestones from checklist items
+            const milestoneRows = checklist.map((item, idx) => ({
+                team_id: teamId,
+                project_id: projectId,
+                name: item.text || `خطوة ${idx + 1}`,
+                status: item.done ? "completed" : "pending",
+                sort_order: idx + 1,
+                public_note: null,
+                due_date: task.dueDate || null,
+                updated_at: nowIso,
+                created_at: nowIso
+            }));
+
+            // Delete old milestones for this project, then insert fresh
+            await supabaseSyncState.client
+                .from("minister_milestones")
+                .delete()
+                .eq("project_id", projectId)
+                .eq("team_id", teamId);
+
+            const { error } = await supabaseSyncState.client
+                .from("minister_milestones")
+                .insert(milestoneRows);
+
+            if (error) {
+                console.warn("Failed to sync milestones:", error.message);
+            }
+        } catch (e) {
+            console.warn("Milestone sync exception:", e);
+        }
+    },
+
+    updateMinisterPreview: () => {
+        const container = document.getElementById("pm-live-preview-container");
+        if (!container) return;
+
+        const title = document.getElementById("pm-title").value.trim() || "عنوان المشروع...";
+        const status = document.getElementById("pm-status").value || "On Track";
+        const progress = parseInt(document.getElementById("pm-progress").value, 10) || 0;
+        const achievement = document.getElementById("pm-achievement").value.trim();
+        const nextStep = document.getElementById("pm-next-step").value.trim();
+        const decisionRequired = document.getElementById("pm-decision-required").checked;
+        const confidence = document.getElementById("pm-confidence").value || "verified";
+
+        // Status mapping to CSS class
+        const statusClassMap = {
+            "On Track": "status-on-track",
+            "At Risk": "status-at-risk",
+            "Delayed": "status-delayed",
+            "Completed": "status-completed"
+        };
+        const statusTextMap = {
+            "On Track": "على المسار",
+            "At Risk": "يحتاج متابعة",
+            "Delayed": "متأخر",
+            "Completed": "مكتمل"
+        };
+        const statusClass = statusClassMap[status] || "status-on-track";
+        const statusText = statusTextMap[status] || "على المسار";
+
+        let html = `
+        <div class="m-project-card" style="box-shadow: none; border: 1px solid var(--border); margin: 0;">
+            <div class="m-project-card-header">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
+                    <h3 class="m-project-title" style="margin:0; font-size:1.1rem; color:var(--text-primary); font-weight:700;">${app.escapeHtml(title)}</h3>
+                    <span class="m-project-status ${statusClass}">${statusText}</span>
+                </div>
+                
+                <div class="m-project-progress-container" style="margin-bottom:16px;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:4px; font-size:0.875rem; color:var(--text-secondary);">
+                        <span>نسبة الإنجاز</span>
+                        <span style="font-weight:600; color:var(--text-primary);">${progress}%</span>
+                    </div>
+                    <div class="m-project-progress-bar">
+                        <div class="m-project-progress-fill" style="width: ${progress}%"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="m-project-card-body" style="padding: 16px;">
+                ${achievement ? `
+                <div class="m-project-detail-row" style="display:flex; gap:12px; margin-bottom:12px; color:var(--text-secondary); font-size:0.875rem; align-items:flex-start;">
+                    <i class="ph ph-trophy" style="color:var(--gold); font-size:1.25rem; margin-top:2px;"></i>
+                    <span style="line-height:1.5;">${app.escapeHtml(achievement)}</span>
+                </div>` : ''}
+                
+                ${nextStep ? `
+                <div class="m-project-detail-row" style="display:flex; gap:12px; color:var(--text-secondary); font-size:0.875rem; align-items:flex-start;">
+                    <i class="ph ph-arrow-circle-left" style="color:var(--primary); font-size:1.25rem; margin-top:2px;"></i>
+                    <span style="line-height:1.5;">${app.escapeHtml(nextStep)}</span>
+                </div>` : ''}
+                
+                ${!achievement && !nextStep ? `
+                <div style="color:var(--text-muted); font-size:0.875rem; font-style:italic; text-align:center; padding: 12px 0;">
+                    لم يتم إدخال ملخص للإنجاز أو الخطوات القادمة
+                </div>` : ''}
+            </div>
+            
+            <div class="m-project-card-footer" style="padding: 12px 16px; background:var(--surface); border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    ${decisionRequired ? `
+                    <span class="m-project-decision-flag" style="color:#ef4444; background:rgba(239,68,68,0.1); padding:4px 8px; border-radius:4px; display:flex; align-items:center; gap:4px; font-size:0.75rem; font-weight:700;">
+                        <i class="ph ph-seal-warning" style="font-size:1rem;"></i> قرار مطلوب
+                    </span>` : ''}
+                    
+                    <span class="m-project-confidence" style="color:var(--text-tertiary); display:flex; align-items:center; gap:4px; font-size:0.75rem;">
+                        <i class="ph ph-${confidence === 'verified' ? 'check-circle' : 'warning'}" style="font-size:1rem; color:${confidence === 'verified' ? '#10b981' : '#f59e0b'}"></i>
+                        ${confidence === 'verified' ? 'موثق' : 'تقديري'}
+                    </span>
+                </div>
+            </div>
+        </div>`;
+
+        container.innerHTML = html;
     }
 };
 

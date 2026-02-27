@@ -24,6 +24,11 @@ This creates `netlify-drop/` containing only:
 - `config.js`
 - `_redirects`
 
+If minister dashboard files exist, it also includes:
+- `minister.html`
+- `minister.css`
+- `minister.js`
+
 The script uses `SUPABASE_URL` + `SUPABASE_ANON_KEY` from `.env.local` (or current shell) to generate `config.js`.  
 If they are missing, it falls back to existing root `config.js`.
 

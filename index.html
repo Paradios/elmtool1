@@ -33,10 +33,12 @@
                         <label>البريد الإلكتروني</label>
                         <div class="auth-input-wrapper">
                             <i class="ph ph-envelope"></i>
-                            <input type="email" id="auth-email" placeholder="you@company.com" dir="ltr" autocomplete="email">
+                            <input type="email" id="auth-email" placeholder="you@company.com" dir="ltr"
+                                autocomplete="email">
                         </div>
                     </div>
-                    <button class="btn primary full-width auth-submit-btn" id="auth-submit-btn" onclick="app.submitLogin()">
+                    <button class="btn primary full-width auth-submit-btn" id="auth-submit-btn"
+                        onclick="app.submitLogin()">
                         <i class="ph ph-paper-plane-tilt"></i> إرسال رابط الدخول
                     </button>
                     <div class="auth-divider"><span>أو</span></div>
@@ -57,6 +59,17 @@
                     <div class="auth-loading-spinner"></div>
                     <p class="auth-loading-msg">جاري التحقق...</p>
                 </div>
+
+                <div class="auth-form hidden" id="auth-form-minister-only">
+                    <div class="auth-sent-icon"><i class="ph ph-shield-check"></i></div>
+                    <p class="auth-sent-msg">هذا الحساب مخصص للوصول إلى لوحة الوزير فقط.</p>
+                    <a class="btn primary full-width" href="/minister/">
+                        <i class="ph ph-arrow-square-out"></i> فتح لوحة الوزير
+                    </a>
+                    <button class="btn secondary full-width" onclick="app.logout()" style="margin-top:0.75rem;">
+                        <i class="ph ph-sign-out"></i> تسجيل الخروج
+                    </button>
+                </div>
             </div>
 
             <div class="auth-card-footer">
@@ -70,7 +83,8 @@
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
                 <h2><i class="ph ph-briefcase"></i> متتبع المشاريع</h2>
-                <button class="icon-btn sidebar-collapse-btn" onclick="app.toggleSidebar()" title="طي القائمة"><i class="ph ph-caret-right"></i></button>
+                <button class="icon-btn sidebar-collapse-btn" onclick="app.toggleSidebar()" title="طي القائمة"><i
+                        class="ph ph-caret-right"></i></button>
             </div>
 
             <nav class="sidebar-nav">
@@ -98,9 +112,7 @@
                     <button class="nav-item" data-view="knowledge-base">
                         <i class="ph ph-notebook"></i> قاعدة المعرفة
                     </button>
-                    <button class="nav-item" data-view="expiring-soon">
-                        <i class="ph ph-hourglass-medium"></i> اتفاقيات تنتهي قريباً
-                    </button>
+
                     <button class="nav-item" data-view="matrix">
                         <i class="ph ph-grid-four"></i> مصفوفة الشركاء
                     </button>
@@ -141,8 +153,9 @@
                 <button class="btn secondary" onclick="app.openExportModal()">
                     <i class="ph ph-file-text"></i> سياق
                 </button>
-                <button class="btn secondary" onclick="app.toggleTheme()">
-                    <i class="ph ph-moon"></i> المظهر
+                <button class="btn secondary" id="theme-toggle-btn" onclick="app.toggleTheme()" title="نهار">
+                    <i class="ph ph-sun-dim" id="theme-toggle-icon"></i>
+                    <span id="theme-toggle-label">نهار</span>
                 </button>
             </div>
         </aside>
@@ -171,8 +184,13 @@
                     <button class="btn secondary outline" id="auth-login-btn" onclick="app.requestLogin()">
                         <i class="ph ph-sign-in"></i> تسجيل الدخول
                     </button>
-                    <button class="btn secondary outline hidden" id="auth-invite-btn" onclick="app.inviteMemberPrompt()">
+                    <button class="btn secondary outline hidden" id="auth-invite-btn"
+                        onclick="app.inviteMemberPrompt()">
                         <i class="ph ph-user-plus"></i> دعوة عضو
+                    </button>
+                    <button class="btn secondary outline hidden" id="auth-invite-minister-btn"
+                        onclick="app.openMinisterInviteModal()">
+                        <i class="ph ph-shield-chevron"></i> دعوة وزير
                     </button>
                     <button class="btn secondary outline hidden" id="auth-logout-btn" onclick="app.logout()">
                         <i class="ph ph-sign-out"></i> خروج
@@ -221,14 +239,21 @@
                     <table class="data-table">
                         <thead>
                             <tr>
-                                <th class="sortable" data-sort="title" onclick="app.sortList('title')">العنوان <i class="ph ph-caret-up-down"></i></th>
-                                <th class="sortable" data-sort="status" onclick="app.sortList('status')">الحالة <i class="ph ph-caret-up-down"></i></th>
-                                <th class="sortable" data-sort="entity" onclick="app.sortList('entity')">الجهة/الوزارة <i class="ph ph-caret-up-down"></i></th>
+                                <th class="sortable" data-sort="title" onclick="app.sortList('title')">العنوان <i
+                                        class="ph ph-caret-up-down"></i></th>
+                                <th class="sortable" data-sort="status" onclick="app.sortList('status')">الحالة <i
+                                        class="ph ph-caret-up-down"></i></th>
+                                <th class="sortable" data-sort="entity" onclick="app.sortList('entity')">الجهة/الوزارة
+                                    <i class="ph ph-caret-up-down"></i>
+                                </th>
                                 <th>الشريك</th>
                                 <th>القطاعات</th>
-                                <th class="sortable" data-sort="dueDate" onclick="app.sortList('dueDate')">تاريخ الاستحقاق <i class="ph ph-caret-up-down"></i></th>
-                                <th class="sortable" data-sort="followUp" onclick="app.sortList('followUp')">تاريخ المتابعة <i class="ph ph-caret-up-down"></i></th>
-                                <th class="sortable" data-sort="owner" onclick="app.sortList('owner')">المالك <i class="ph ph-caret-up-down"></i></th>
+                                <th class="sortable" data-sort="dueDate" onclick="app.sortList('dueDate')">تاريخ
+                                    الاستحقاق <i class="ph ph-caret-up-down"></i></th>
+                                <th class="sortable" data-sort="followUp" onclick="app.sortList('followUp')">تاريخ
+                                    المتابعة <i class="ph ph-caret-up-down"></i></th>
+                                <th class="sortable" data-sort="owner" onclick="app.sortList('owner')">المالك <i
+                                        class="ph ph-caret-up-down"></i></th>
                             </tr>
                         </thead>
                         <tbody id="list-tbody">
@@ -371,19 +396,35 @@
                                 <select id="task-contact-select">
                                     <option value="">— اختر جهة اتصال —</option>
                                 </select>
-                                <button type="button" class="btn secondary" onclick="app.addContactToTask()"><i class="ph ph-plus"></i></button>
-                                <button type="button" class="btn secondary" onclick="app.openContactModal()"><i class="ph ph-user-plus"></i> جديد</button>
+                                <button type="button" class="btn secondary" onclick="app.addContactToTask()"><i
+                                        class="ph ph-plus"></i></button>
+                                <button type="button" class="btn secondary" onclick="app.openContactModal()"><i
+                                        class="ph ph-user-plus"></i> جديد</button>
                             </div>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label>ملاحظات (Notes) — Markdown</label>
+                        <label>المهام الفرعية / خطوات التنفيذ (Tasks / Checklist)</label>
+                        <div class="checklist-container"
+                            style="background: var(--bg); padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border);">
+                            <div class="checklist-add" style="margin-bottom: 12px;">
+                                <input type="text" id="new-checklist-item" placeholder="إضافة مهمة فرعية جديدة...">
+                                <button type="button" class="btn secondary" onclick="app.addChecklistItem()"><i
+                                        class="ph ph-plus"></i></button>
+                            </div>
+                            <div id="task-checklist"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>سجل الملاحظات (Notes) — Markdown</label>
                         <input type="hidden" id="task-notes">
-                        <div class="notes-section">
-                            <div class="notes-toolbar">
+                        <div class="notes-section"
+                            style="background: var(--bg); padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border);">
+                            <div class="notes-toolbar" style="margin-bottom: 12px;">
                                 <button type="button" class="btn secondary" onclick="app.addNoteEntry()">
-                                    <i class="ph ph-plus"></i> إضافة ملاحظة
+                                    <i class="ph ph-plus"></i> إضافة ملاحظة جديدة
                                 </button>
                             </div>
                             <div id="task-notes-entries">
@@ -398,18 +439,6 @@
                     </div>
 
                     <div class="form-group">
-                        <label>خطوات قادمة (Checklist)</label>
-                        <div class="checklist-container">
-                            <div id="task-checklist"></div>
-                            <div class="checklist-add">
-                                <input type="text" id="new-checklist-item" placeholder="إضافة خطوة...">
-                                <button type="button" class="btn secondary" onclick="app.addChecklistItem()"><i
-                                        class="ph ph-plus"></i></button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
                         <label>روابط مرتبطة (Drive / File / Email)</label>
                         <input type="text" id="task-links" placeholder="https://...">
                     </div>
@@ -418,6 +447,10 @@
             <div class="drawer-footer">
                 <button class="btn danger" type="button" id="btn-delete-task" onclick="app.deleteCurrentTask()"
                     style="display:none;">حذف</button>
+                <button class="btn secondary" type="button" id="btn-publish-minister"
+                    onclick="app.openPublishMinisterModal()" style="display:none;">
+                    <i class="ph ph-shield-chevron"></i> نشر للوزير
+                </button>
                 <div class="spacer"></div>
                 <button class="btn secondary close-modal" type="button">إلغاء</button>
                 <button class="btn primary" type="button" onclick="app.saveTask()">حفظ</button>
@@ -434,6 +467,7 @@
             </div>
             <div class="modal-body">
                 <input type="hidden" id="simple-modal-type">
+                <input type="hidden" id="simple-modal-edit-id">
                 <div class="form-group">
                     <label>الاسم</label>
                     <input type="text" id="simple-modal-name" required>
@@ -455,7 +489,8 @@
         <div class="modal" style="max-width:500px;">
             <div class="modal-header">
                 <h3><i class="ph ph-file-text"></i> تصدير سياق (Context Pack)</h3>
-                <button class="icon-btn" onclick="document.getElementById('export-modal').classList.remove('active')"><i class="ph ph-x"></i></button>
+                <button class="icon-btn" onclick="document.getElementById('export-modal').classList.remove('active')"><i
+                        class="ph ph-x"></i></button>
             </div>
             <div class="modal-body">
                 <div class="form-group">
@@ -479,11 +514,20 @@
                         <option value="full">أرشيف كامل (Full) — كل شيء</option>
                     </select>
                 </div>
+                <div class="form-group">
+                    <label>ملف الإخراج (Profile)</label>
+                    <select id="export-profile">
+                        <option value="internal" selected>داخلي (Internal) — كامل</option>
+                        <option value="minister-safe">وزير (Minister-safe) — منقح</option>
+                    </select>
+                </div>
                 <div id="export-preview-stats" class="export-preview-stats"></div>
             </div>
             <div class="modal-footer">
-                <button class="btn secondary" onclick="document.getElementById('export-modal').classList.remove('active')">إلغاء</button>
-                <button class="btn primary" onclick="app.executeExport()"><i class="ph ph-download-simple"></i> تصدير</button>
+                <button class="btn secondary"
+                    onclick="document.getElementById('export-modal').classList.remove('active')">إلغاء</button>
+                <button class="btn primary" onclick="app.executeExport()"><i class="ph ph-download-simple"></i>
+                    تصدير</button>
             </div>
         </div>
     </div>
@@ -493,7 +537,8 @@
         <div class="cmd-palette">
             <div class="cmd-input-row">
                 <i class="ph ph-magnifying-glass"></i>
-                <input type="text" id="cmd-input" placeholder="بحث سريع... (مهام، جهات، شركاء، جهات اتصال، أوامر)" autocomplete="off">
+                <input type="text" id="cmd-input" placeholder="بحث سريع... (مهام، جهات، شركاء، جهات اتصال، أوامر)"
+                    autocomplete="off">
                 <kbd>Esc</kbd>
             </div>
             <div class="cmd-results" id="cmd-results"></div>
@@ -506,18 +551,219 @@
         <button class="btn secondary" onclick="app.undoDelete()">تراجع (Undo)</button>
     </div>
 
+    <!-- Invite Minister Modal (Deterministic Onboarding) -->
+    <div class="modal-overlay" id="invite-minister-modal">
+        <div class="modal" style="max-width:480px;">
+            <div class="modal-header">
+                <h3><i class="ph ph-shield-chevron"></i> دعوة وزير / مسؤول</h3>
+                <button class="icon-btn"
+                    onclick="document.getElementById('invite-minister-modal').classList.remove('active')"><i
+                        class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size:0.8125rem;color:var(--text-muted);margin-bottom:16px;line-height:1.7;">
+                    سيحصل المدعو على لوحة مخصصة (للقراءة فقط) تعرض فقط مشاريع الجهة المحددة.
+                    لن يرى أي بيانات أخرى أو جهات أخرى.
+                </p>
+
+                <div class="form-group">
+                    <label>البريد الإلكتروني للمدعو</label>
+                    <div class="auth-input-wrapper">
+                        <i class="ph ph-envelope"></i>
+                        <input type="email" id="im-email" placeholder="minister@gov.sa" dir="ltr" autocomplete="off">
+                    </div>
+                    <small style="color:var(--text-muted);font-size:0.75rem;">يجب أن يكون المستخدم قد سجّل دخول مرة
+                        واحدة على الأقل عبر البريد</small>
+                </div>
+
+                <div class="form-group">
+                    <label>الجهة / الوزارة</label>
+                    <select id="im-entity">
+                        <option value="">— اختر الوزارة —</option>
+                    </select>
+                </div>
+
+                <div id="im-status-msg"
+                    style="display:none;margin-top:12px;padding:12px;border-radius:var(--radius-md);font-size:0.8125rem;line-height:1.6;">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn secondary"
+                    onclick="document.getElementById('invite-minister-modal').classList.remove('active')">إلغاء</button>
+                <button class="btn primary" id="im-submit-btn" onclick="app.submitMinisterInvite()">
+                    <i class="ph ph-user-plus"></i> دعوة وربط الصلاحية
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Keyboard Shortcuts Modal -->
     <div class="modal-overlay" id="shortcuts-modal">
         <div class="modal" style="max-width:400px;">
             <div class="modal-header">
                 <h3>اختصارات لوحة المفاتيح</h3>
-                <button class="icon-btn" onclick="document.getElementById('shortcuts-modal').classList.remove('active')"><i class="ph ph-x"></i></button>
+                <button class="icon-btn"
+                    onclick="document.getElementById('shortcuts-modal').classList.remove('active')"><i
+                        class="ph ph-x"></i></button>
             </div>
             <div class="modal-body">
                 <div class="shortcut-row"><kbd>N</kbd><span>مهمة جديدة</span></div>
                 <div class="shortcut-row"><kbd>S</kbd> / <kbd>/</kbd><span>البحث</span></div>
                 <div class="shortcut-row"><kbd>Esc</kbd><span>إغلاق النافذة</span></div>
                 <div class="shortcut-row"><kbd>?</kbd><span>هذه القائمة</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Publish to Minister Modal -->
+    <div class="modal-overlay" id="publish-minister-modal">
+        <div class="modal" style="max-width:900px; width: 90vw;">
+            <div class="modal-header">
+                <h3><i class="ph ph-shield-chevron"></i> نشر للوحة الوزير</h3>
+                <button class="icon-btn"
+                    onclick="document.getElementById('publish-minister-modal').classList.remove('active')"><i
+                        class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body" style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 24px;">
+                <!-- Form Side -->
+                <div class="pm-form-side"
+                    style="display: flex; flex-direction: column; gap: 16px; max-height: 60vh; overflow-y: auto; padding-left: 12px;">
+                    <div id="pm-stale-warning"
+                        style="display:none; padding:12px; border-radius:var(--radius-md); font-size:0.8125rem; line-height:1.6; margin-bottom:4px;">
+                    </div>
+                    <input type="hidden" id="pm-task-id">
+                    <input type="hidden" id="pm-project-id">
+                    <input type="hidden" id="pm-existing-published-at">
+
+                    <div class="form-group">
+                        <label>عنوان المشروع (كما سيظهر للوزير)</label>
+                        <input type="text" id="pm-title" required oninput="app.updateMinisterPreview()">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>الحالة</label>
+                            <select id="pm-status" onchange="app.updateMinisterPreview()">
+                                <option value="On Track">على المسار (On Track)</option>
+                                <option value="At Risk">يحتاج متابعة (At Risk)</option>
+                                <option value="Delayed">متأخر (Delayed)</option>
+                                <option value="Completed">مكتمل (Completed)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>نسبة التقدم (%)</label>
+                            <input type="number" id="pm-progress" min="0" max="100" value="0"
+                                oninput="app.updateMinisterPreview()">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>ملخص الإنجاز (ما تحقق مؤخراً)</label>
+                        <textarea id="pm-achievement" rows="2" placeholder="وصف موجز ومناسب لعرضه على الوزير..."
+                            oninput="app.updateMinisterPreview()"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>الخطوة التالية</label>
+                        <textarea id="pm-next-step" rows="2" placeholder="ما هي الخطوة القادمة..."
+                            oninput="app.updateMinisterPreview()"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>اسم المعلم القادم</label>
+                            <input type="text" id="pm-milestone-name" placeholder="مثال: إطلاق المرحلة الأولى"
+                                oninput="app.updateMinisterPreview()">
+                        </div>
+                        <div class="form-group">
+                            <label>تاريخ المعلم</label>
+                            <input type="date" id="pm-milestone-date" onchange="app.updateMinisterPreview()">
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 8px;">
+                        <label
+                            style="display:flex;align-items:center;gap:8px;cursor:pointer;background:var(--bg);padding:12px;border-radius:var(--radius-md);border:1px solid var(--border);">
+                            <input type="checkbox" id="pm-decision-required"
+                                onchange="document.getElementById('pm-decision-fields').style.display = this.checked ? 'block' : 'none'; app.updateMinisterPreview();">
+                            <strong>يوجد قرار مطلوب من الوزير</strong>
+                        </label>
+                    </div>
+
+                    <div id="pm-decision-fields"
+                        style="display:none; background:var(--bg); padding:16px; border-radius:var(--radius-md); border-left:3px solid var(--gold);">
+                        <div class="form-group">
+                            <label>عنوان القرار</label>
+                            <input type="text" id="pm-decision-title" placeholder="ما هو القرار المطلوب؟"
+                                oninput="app.updateMinisterPreview()">
+                        </div>
+                        <div class="form-group">
+                            <label>موعد القرار</label>
+                            <input type="date" id="pm-decision-due" onchange="app.updateMinisterPreview()">
+                        </div>
+                        <div class="form-group">
+                            <label>أثر التأخير</label>
+                            <textarea id="pm-decision-impact" rows="2" placeholder="ماذا يحدث إذا تأخر القرار..."
+                                oninput="app.updateMinisterPreview()"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>مستوى الثقة</label>
+                            <select id="pm-confidence" onchange="app.updateMinisterPreview()">
+                                <option value="verified">موثق (Verified)</option>
+                                <option value="estimated">تقديري (Estimated)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="pm-validation-errors"
+                        style="color:#dc2626;font-size:0.8125rem;margin-top:8px;display:none;"></div>
+                </div>
+
+                <!-- Preview Side -->
+                <div class="pm-preview-side"
+                    style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; display: flex; flex-direction: column;">
+                    <h4
+                        style="margin: 0 0 16px 0; font-size: 0.9375rem; color: var(--text-secondary); display: flex; align-items: center; gap: 8px;">
+                        <i class="ph ph-eye"></i> المعاينة المباشرة للبطاقة
+                    </h4>
+
+                    <!-- We will inject the minister project card HTML here -->
+                    <div id="pm-live-preview-container" class="m-projects-grid"
+                        style="display: grid; grid-template-columns: 1fr; gap: 16px; pointer-events: none;">
+                        <!-- Rendered by JS -->
+                    </div>
+
+                    <div style="margin-top: auto; padding-top: 24px; margin-bottom: 0;">
+                        <div
+                            style="background: rgba(212,175,55,0.05); border: 1px solid rgba(212,175,55,0.2); padding: 16px; border-radius: var(--radius-md);">
+                            <p style="margin:0; font-size:0.8125rem; color:var(--text-secondary); line-height:1.6;">
+                                <i class="ph ph-info" style="color:var(--gold);"></i>
+                                <strong>توضيح:</strong> هذا هو الشكل الفعلي الذي ستظهر به هذه المهمة في واجهة الوزير. أي
+                                معلومات سرية أو تفاصيل يومية أخرى موجودة في المهمة لن تظهر.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer"
+                style="padding: 16px 24px; border-top: 1px solid var(--border); background: var(--surface);">
+                <button class="btn secondary"
+                    onclick="document.getElementById('publish-minister-modal').classList.remove('active')">إلغاء</button>
+                <button class="btn danger" id="pm-unpublish-btn" style="display:none;"
+                    onclick="app.unpublishFromMinister()">
+                    <i class="ph ph-prohibit"></i> إلغاء النشر
+                </button>
+                <div style="flex:1;"></div>
+                <button class="btn secondary" onclick="app.saveMinisterDraft()">
+                    <i class="ph ph-note-pencil"></i> حفظ كمسودة
+                </button>
+                <button class="btn primary" onclick="app.publishToMinister()">
+                    <i class="ph ph-paper-plane-tilt"></i> نشر الآن
+                </button>
             </div>
         </div>
     </div>

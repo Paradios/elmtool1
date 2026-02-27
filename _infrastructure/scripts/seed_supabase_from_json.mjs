@@ -6,8 +6,8 @@ import process from "node:process";
 
 const ROOT = path.resolve(process.cwd());
 const ENV_PATH = path.join(ROOT, ".env.example");
-const INITIAL_DATA_PATH = path.join(ROOT, "initial_data.json");
-const NEW_PARTNERS_PATH = path.join(ROOT, "new_partners.json");
+const INITIAL_DATA_PATH = path.join(ROOT, "data", "initial_data.json");
+const NEW_PARTNERS_PATH = path.join(ROOT, "data", "new_partners.json");
 
 const CANONICAL_SECTORS = [
     { key: "general", label: "عام" },
@@ -185,4 +185,3 @@ main().catch((error) => {
     console.error(error.message);
     process.exit(1);
 });
-

@@ -1,0 +1,55 @@
+[
+  { 
+      "id": "1", 
+      "title": "تطوير البوابة الإلكترونية لوزارة المالية", 
+      "dashboard_status": "On Track", 
+      "progress_percent": 45, 
+      "confidence": "verified", 
+      "achievement_summary": "اعتماد وثيقة متطلبات النظام والبنية الهيكلية للموقع", 
+      "decision_required": false
+  },
+  { 
+      "id": "2", 
+      "title": "المصرف الصناعي (Industrial Bank)", 
+      "dashboard_status": "At Risk", 
+      "progress_percent": 15, 
+      "confidence": "estimated", 
+      "next_step_summary": "مراجعة إجراءات القروض وإعادة تقييم الأنظمة المالية المعتمدة", 
+      "decision_required": true, 
+      "decision_title": "طلب اعتماد البنية التحتية للخوادم",
+      "decision_impact": "تأجيل إطلاق النظام البنكي لشهرين",
+      "decision_due_date": "2026-03-04T00:00:00.000Z"
+  },
+  { 
+      "id": "3", 
+      "title": "حزمة التحول الرقمي الإطارية", 
+      "dashboard_status": "On Track", 
+      "progress_percent": 75, 
+      "confidence": "verified", 
+      "achievement_summary": "توقيع مذكرة التفاهم وبدء ورش عمل مدراء التحول", 
+      "next_step_summary": "توسيع النطاق ليشمل الهيئات التابعة للوزارة",
+      "decision_required": false
+  },
+  { 
+      "id": "4", 
+      "title": "تعيين 20 خبير وكادر متخصص", 
+      "dashboard_status": "Delayed", 
+      "progress_percent": 30, 
+      "confidence": "estimated", 
+      "next_step_summary": "الانتهاء من فرز طلبات التوظيف وعقد المقابلات التقنية", 
+      "decision_required": true, 
+      "decision_title": "اعتماد الميزانية التشغيلية والعقود",
+      "decision_impact": "نقص الكوادر سيؤثر على تسليم المشاريع التقنية",
+      "decision_due_date": "2026-02-22T00:00:00.000Z"
+  },
+  { 
+      "id": "5", 
+      "title": "صالة خدمات دمشق (مجمع خدمات المالية)", 
+      "dashboard_status": "On Track", 
+      "progress_percent": 60, 
+      "confidence": "verified", 
+      "achievement_summary": "الانتهاء من التجهيزات الفنية الأولية ودراسة تجربة العميل الموحدة", 
+      "next_step_summary": "الربط مع مركز البيانات الرئيسي لوزارة المالية",
+      "decision_required": false
+  }
+]

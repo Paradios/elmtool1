@@ -21,6 +21,19 @@ cp "$ROOT_DIR/app.js" "$OUT_DIR/app.js"
 cp "$ROOT_DIR/styles.css" "$OUT_DIR/styles.css"
 cp "$ROOT_DIR/_redirects" "$OUT_DIR/_redirects"
 
+# Optional minister dashboard bundle
+if [[ -f "$ROOT_DIR/minister.html" ]]; then
+  for file in minister.css minister.js; do
+    if [[ ! -f "$ROOT_DIR/$file" ]]; then
+      echo "Missing required file for minister dashboard: $file" >&2
+      exit 1
+    fi
+  done
+  cp "$ROOT_DIR/minister.html" "$OUT_DIR/minister.html"
+  cp "$ROOT_DIR/minister.css" "$OUT_DIR/minister.css"
+  cp "$ROOT_DIR/minister.js" "$OUT_DIR/minister.js"
+fi
+
 # Build runtime config from env when available, fallback to existing config.js.
 if [[ -f "$ENV_FILE" ]]; then
   set -a
